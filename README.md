@@ -8,14 +8,14 @@ remote-work arrangement relate to data-science salaries (2020-2022).
 
 | Member | Student ID | Role | Ownership |
 |---|---|---|---|
-| Member 1 (Leader) | [ID] | Data Engineer & Architecture | Problem framing, data acquisition/cleaning, repository, schedule |
-| Member 2 | [ID] | Data Analyst & Content Lead | Research questions, EDA, statistics, proposal/report writing |
-| Member 3 | [ID] | UI/UX & Visualization Lead | Wireframes, chart selection, interaction design, dashboard UI |
+| Mai Hoàng Gia Bảo (Leader) | [ITDSIU25005] | Data Engineer & Architecture | Problem framing, data acquisition/cleaning, repository, schedule |
+| Vũ Tiến Dũng | [ITDSIU25011] | Data Analyst & Content Lead | Research questions, EDA, statistics, proposal/report writing |
+| Huỳnh Bá Dũng | [ITDSIU25012] | UI/UX & Visualization Lead | Wireframes, chart selection, interaction design, dashboard UI |
 
 ## Data
 
 - **Source:** Kaggle - *Data Science Job Salaries* (`ds_salaries.csv`), 607 rows x 11 columns, 2020-2022.
-- **Retrieved:** [fill in date] - **License:** [verify on the Kaggle dataset page and write it here].
+- **Retrieved:** [14/10/2026] - **License:** [verify on the Kaggle dataset page and write it here].
 - Raw file is kept untouched in `data/raw/`. All changes happen in code, never by hand in the CSV.
 
 ## Quick start
