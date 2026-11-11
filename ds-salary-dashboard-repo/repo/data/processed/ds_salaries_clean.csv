@@ -1,0 +1,608 @@
+record_id,work_year,experience_level,experience_label,employment_type,employment_label,job_title,role_family,salary,salary_currency,salary_in_usd,employee_residence,employee_country,employee_iso3,employee_region,company_location,company_country,company_iso3,company_region,same_country,remote_ratio,remote_label,company_size,company_size_label,is_duplicate,is_salary_outlier
+1,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,70000,EUR,79833,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,0,On-site,L,Large,False,False
+2,2020,SE,Senior,FT,Full-time,Machine Learning Scientist,ML / AI,260000,USD,260000,JP,Japan,JPN,Asia,JP,Japan,JPN,Asia,True,0,On-site,S,Small,False,False
+3,2020,SE,Senior,FT,Full-time,Big Data Engineer,Data Engineer,85000,GBP,109024,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,M,Medium,False,False
+4,2020,MI,Mid,FT,Full-time,Product Data Analyst,Data Analyst,20000,USD,20000,HN,Honduras,HND,North America,HN,Honduras,HND,North America,True,0,On-site,S,Small,False,False
+5,2020,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+6,2020,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,72000,USD,72000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+7,2020,SE,Senior,FT,Full-time,Lead Data Scientist,Data Scientist,190000,USD,190000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+8,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,11000000,HUF,35735,HU,Hungary,HUN,Europe,HU,Hungary,HUN,Europe,True,50,Hybrid,L,Large,False,False
+9,2020,MI,Mid,FT,Full-time,Business Data Analyst,Data Analyst,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+10,2020,SE,Senior,FT,Full-time,Lead Data Engineer,Data Engineer,125000,USD,125000,NZ,New Zealand,NZL,Oceania,NZ,New Zealand,NZL,Oceania,True,50,Hybrid,S,Small,False,False
+11,2020,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,45000,EUR,51321,FR,France,FRA,Europe,FR,France,FRA,Europe,True,0,On-site,S,Small,False,False
+12,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,3000000,INR,40481,IN,India,IND,Asia,IN,India,IND,Asia,True,0,On-site,L,Large,False,False
+13,2020,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,35000,EUR,39916,FR,France,FRA,Europe,FR,France,FRA,Europe,True,0,On-site,M,Medium,False,False
+14,2020,MI,Mid,FT,Full-time,Lead Data Analyst,Data Analyst,87000,USD,87000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+15,2020,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,85000,USD,85000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+16,2020,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,8000,USD,8000,PK,Pakistan,PAK,Asia,PK,Pakistan,PAK,Asia,True,50,Hybrid,L,Large,False,False
+17,2020,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,4450000,JPY,41689,JP,Japan,JPN,Asia,JP,Japan,JPN,Asia,True,100,Remote,S,Small,False,False
+18,2020,SE,Senior,FT,Full-time,Big Data Engineer,Data Engineer,100000,EUR,114047,PL,Poland,POL,Europe,GB,United Kingdom,GBR,Europe,False,100,Remote,S,Small,False,False
+19,2020,EN,Entry,FT,Full-time,Data Science Consultant,Data Scientist,423000,INR,5707,IN,India,IND,Asia,IN,India,IND,Asia,True,50,Hybrid,M,Medium,False,False
+20,2020,MI,Mid,FT,Full-time,Lead Data Engineer,Data Engineer,56000,USD,56000,PT,Portugal,PRT,Europe,US,United States,USA,North America,False,100,Remote,M,Medium,False,False
+21,2020,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,299000,CNY,43331,CN,China,CHN,Asia,CN,China,CHN,Asia,True,0,On-site,M,Medium,False,False
+22,2020,MI,Mid,FT,Full-time,Product Data Analyst,Data Analyst,450000,INR,6072,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,L,Large,False,False
+23,2020,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,42000,EUR,47899,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,50,Hybrid,L,Large,False,False
+24,2020,MI,Mid,FT,Full-time,BI Data Analyst,Data Analyst,98000,USD,98000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+25,2020,MI,Mid,FT,Full-time,Lead Data Scientist,Data Scientist,115000,USD,115000,AE,United Arab Emirates,ARE,Asia,AE,United Arab Emirates,ARE,Asia,True,0,On-site,L,Large,False,False
+26,2020,EX,Executive,FT,Full-time,Director of Data Science,Management,325000,USD,325000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+27,2020,EN,Entry,FT,Full-time,Research Scientist,ML / AI,42000,USD,42000,NL,Netherlands,NLD,Europe,NL,Netherlands,NLD,Europe,True,50,Hybrid,L,Large,False,False
+28,2020,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,720000,MXN,33511,MX,Mexico,MEX,North America,MX,Mexico,MEX,North America,True,0,On-site,S,Small,False,False
+29,2020,EN,Entry,CT,Contract,Business Data Analyst,Data Analyst,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+30,2020,SE,Senior,FT,Full-time,Machine Learning Manager,Management,157000,CAD,117104,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,50,Hybrid,L,Large,False,False
+31,2020,MI,Mid,FT,Full-time,Data Engineering Manager,Management,51999,EUR,59303,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,100,Remote,S,Small,False,False
+32,2020,EN,Entry,FT,Full-time,Big Data Engineer,Data Engineer,70000,USD,70000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+33,2020,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,60000,EUR,68428,GR,Greece,GRC,Europe,US,United States,USA,North America,False,100,Remote,L,Large,False,False
+34,2020,MI,Mid,FT,Full-time,Research Scientist,ML / AI,450000,USD,450000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,True
+35,2020,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,41000,EUR,46759,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,L,Large,False,False
+36,2020,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,65000,EUR,74130,AT,Austria,AUT,Europe,AT,Austria,AUT,Europe,True,50,Hybrid,L,Large,False,False
+37,2020,MI,Mid,FT,Full-time,Data Science Consultant,Data Scientist,103000,USD,103000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+38,2020,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,250000,USD,250000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,True
+39,2020,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,10000,USD,10000,NG,Nigeria,NGA,Africa,NG,Nigeria,NGA,Africa,True,100,Remote,S,Small,False,False
+40,2020,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,138000,USD,138000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+41,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,45760,USD,45760,PH,Philippines,PHL,Asia,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+42,2020,EX,Executive,FT,Full-time,Data Engineering Manager,Management,70000,EUR,79833,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,50,Hybrid,L,Large,False,False
+43,2020,MI,Mid,FT,Full-time,Machine Learning Infrastructure Engineer,ML / AI,44000,EUR,50180,PT,Portugal,PRT,Europe,PT,Portugal,PRT,Europe,True,0,On-site,M,Medium,False,False
+44,2020,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,106000,USD,106000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+45,2020,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,88000,GBP,112872,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+46,2020,EN,Entry,PT,Part-time,ML Engineer,ML / AI,14000,EUR,15966,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,100,Remote,S,Small,False,False
+47,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,60000,GBP,76958,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,S,Small,False,False
+48,2020,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,188000,USD,188000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+49,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,105000,USD,105000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+50,2020,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,61500,EUR,70139,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,L,Large,False,False
+51,2020,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,450000,INR,6072,IN,India,IND,Asia,IN,India,IND,Asia,True,0,On-site,S,Small,False,False
+52,2020,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,91000,USD,91000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+53,2020,EN,Entry,FT,Full-time,AI Scientist,ML / AI,300000,DKK,45896,DK,Denmark,DNK,Europe,DK,Denmark,DNK,Europe,True,50,Hybrid,S,Small,False,False
+54,2020,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,48000,EUR,54742,PK,Pakistan,PAK,Asia,DE,Germany,DEU,Europe,False,100,Remote,L,Large,False,False
+55,2020,SE,Senior,FL,Freelance,Computer Vision Engineer,ML / AI,60000,USD,60000,RU,Russia,RUS,Europe,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+56,2020,SE,Senior,FT,Full-time,Principal Data Scientist,Data Scientist,130000,EUR,148261,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,100,Remote,M,Medium,False,False
+57,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,34000,EUR,38776,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+58,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,118000,USD,118000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+59,2020,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+60,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,138350,USD,138350,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+61,2020,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,110000,USD,110000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+62,2020,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,130800,USD,130800,ES,Spain,ESP,Europe,US,United States,USA,North America,False,100,Remote,M,Medium,False,False
+63,2020,EN,Entry,PT,Part-time,Data Scientist,Data Scientist,19000,EUR,21669,IT,Italy,ITA,Europe,IT,Italy,ITA,Europe,True,50,Hybrid,S,Small,False,False
+64,2020,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,412000,USD,412000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,True
+65,2020,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,40000,EUR,45618,HR,Croatia,HRV,Europe,HR,Croatia,HRV,Europe,True,100,Remote,S,Small,False,False
+66,2020,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,55000,EUR,62726,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,S,Small,False,False
+67,2020,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,43200,EUR,49268,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,0,On-site,S,Small,False,False
+68,2020,SE,Senior,FT,Full-time,Data Science Manager,Management,190200,USD,190200,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+69,2020,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,105000,USD,105000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+70,2020,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,80000,EUR,91237,AT,Austria,AUT,Europe,AT,Austria,AUT,Europe,True,0,On-site,S,Small,False,False
+71,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,55000,EUR,62726,FR,France,FRA,Europe,LU,Luxembourg,LUX,Europe,False,50,Hybrid,S,Small,False,False
+72,2020,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,37000,EUR,42197,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,S,Small,False,False
+73,2021,EN,Entry,FT,Full-time,Research Scientist,ML / AI,60000,GBP,82528,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+74,2021,EX,Executive,FT,Full-time,BI Data Analyst,Data Analyst,150000,USD,150000,IN,India,IND,Asia,US,United States,USA,North America,False,100,Remote,L,Large,False,False
+75,2021,EX,Executive,FT,Full-time,Head of Data,Management,235000,USD,235000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+76,2021,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,45000,EUR,53192,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,L,Large,False,False
+77,2021,MI,Mid,FT,Full-time,BI Data Analyst,Data Analyst,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+78,2021,MI,Mid,PT,Part-time,3D Computer Vision Researcher,ML / AI,400000,INR,5409,IN,India,IND,Asia,IN,India,IND,Asia,True,50,Hybrid,M,Medium,False,False
+79,2021,MI,Mid,CT,Contract,ML Engineer,ML / AI,270000,USD,270000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,True
+80,2021,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,80000,USD,80000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+81,2021,SE,Senior,FT,Full-time,Data Analytics Engineer,Data Analyst,67000,EUR,79197,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,100,Remote,L,Large,False,False
+82,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+83,2021,MI,Mid,FT,Full-time,Applied Data Scientist,Data Scientist,68000,CAD,54238,GB,United Kingdom,GBR,Europe,CA,Canada,CAN,North America,False,50,Hybrid,L,Large,False,False
+84,2021,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,40000,EUR,47282,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,S,Small,False,False
+85,2021,EX,Executive,FT,Full-time,Director of Data Science,Management,130000,EUR,153667,IT,Italy,ITA,Europe,PL,Poland,POL,Europe,False,100,Remote,L,Large,False,False
+86,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,110000,PLN,28476,PL,Poland,POL,Europe,PL,Poland,POL,Europe,True,100,Remote,L,Large,False,False
+87,2021,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,50000,EUR,59102,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,M,Medium,False,False
+88,2021,MI,Mid,FT,Full-time,Data Analytics Engineer,Data Analyst,110000,USD,110000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+89,2021,SE,Senior,FT,Full-time,Lead Data Analyst,Data Analyst,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+90,2021,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,80000,USD,80000,BG,Bulgaria,BGR,Europe,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+91,2021,SE,Senior,FT,Full-time,Marketing Data Analyst,Data Analyst,75000,EUR,88654,GR,Greece,GRC,Europe,DK,Denmark,DNK,Europe,False,100,Remote,L,Large,False,False
+92,2021,EN,Entry,FT,Full-time,Data Science Consultant,Data Scientist,65000,EUR,76833,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,100,Remote,S,Small,False,False
+93,2021,MI,Mid,FT,Full-time,Lead Data Analyst,Data Analyst,1450000,INR,19609,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,L,Large,False,False
+94,2021,SE,Senior,FT,Full-time,Lead Data Engineer,Data Engineer,276000,USD,276000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,True
+95,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,2200000,INR,29751,IN,India,IND,Asia,IN,India,IND,Asia,True,50,Hybrid,L,Large,False,False
+96,2021,MI,Mid,FT,Full-time,Cloud Data Engineer,Data Engineer,120000,SGD,89294,SG,Singapore,SGP,Asia,SG,Singapore,SGP,Asia,True,50,Hybrid,L,Large,False,False
+97,2021,EN,Entry,PT,Part-time,AI Scientist,ML / AI,12000,USD,12000,BR,Brazil,BRA,South America,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+98,2021,MI,Mid,FT,Full-time,Financial Data Analyst,Data Analyst,450000,USD,450000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,True
+99,2021,EN,Entry,FT,Full-time,Computer Vision Software Engineer,ML / AI,70000,USD,70000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+100,2021,MI,Mid,FT,Full-time,Computer Vision Software Engineer,ML / AI,81000,EUR,95746,DE,Germany,DEU,Europe,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+101,2021,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,75000,USD,75000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+102,2021,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+103,2021,MI,Mid,FT,Full-time,BI Data Analyst,Data Analyst,11000000,HUF,36259,HU,Hungary,HUN,Europe,US,United States,USA,North America,False,50,Hybrid,L,Large,False,False
+104,2021,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,62000,USD,62000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+105,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,73000,USD,73000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+106,2021,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,37456,GBP,51519,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+107,2021,MI,Mid,FT,Full-time,Research Scientist,ML / AI,235000,CAD,187442,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,L,Large,False,False
+108,2021,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,115000,USD,115000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+109,2021,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+110,2021,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,2250000,INR,30428,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,L,Large,False,False
+111,2021,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,80000,EUR,94564,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,L,Large,False,False
+112,2021,SE,Senior,FT,Full-time,Director of Data Engineering,Management,82500,GBP,113476,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+113,2021,SE,Senior,FT,Full-time,Lead Data Engineer,Data Engineer,75000,GBP,103160,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,S,Small,False,False
+114,2021,EN,Entry,PT,Part-time,AI Scientist,ML / AI,12000,USD,12000,PK,Pakistan,PAK,Asia,US,United States,USA,North America,False,100,Remote,M,Medium,False,False
+115,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,38400,EUR,45391,NL,Netherlands,NLD,Europe,NL,Netherlands,NLD,Europe,True,100,Remote,L,Large,False,False
+116,2021,EN,Entry,FT,Full-time,Machine Learning Scientist,ML / AI,225000,USD,225000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,True
+117,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,50000,USD,50000,NG,Nigeria,NGA,Africa,NG,Nigeria,NGA,Africa,True,100,Remote,L,Large,False,False
+118,2021,MI,Mid,FT,Full-time,Data Science Engineer,Data Scientist,34000,EUR,40189,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,M,Medium,False,False
+119,2021,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,90000,USD,90000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+120,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+121,2021,MI,Mid,FT,Full-time,Big Data Engineer,Data Engineer,60000,USD,60000,ES,Spain,ESP,Europe,RO,Romania,ROU,Europe,False,50,Hybrid,M,Medium,False,False
+122,2021,SE,Senior,FT,Full-time,Principal Data Engineer,Data Engineer,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+123,2021,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,50000,USD,50000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+124,2021,EN,Entry,FT,Full-time,Applied Data Scientist,Data Scientist,80000,GBP,110037,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,L,Large,False,False
+125,2021,EN,Entry,PT,Part-time,Data Analyst,Data Analyst,8760,EUR,10354,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,50,Hybrid,M,Medium,False,False
+126,2021,MI,Mid,FT,Full-time,Principal Data Scientist,Data Scientist,151000,USD,151000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+127,2021,SE,Senior,FT,Full-time,Machine Learning Scientist,ML / AI,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,S,Small,False,False
+128,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,700000,INR,9466,IN,India,IND,Asia,IN,India,IND,Asia,True,0,On-site,S,Small,False,False
+129,2021,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,20000,USD,20000,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,S,Small,False,False
+130,2021,SE,Senior,FT,Full-time,Lead Data Scientist,Data Scientist,3000000,INR,40570,IN,India,IND,Asia,IN,India,IND,Asia,True,50,Hybrid,L,Large,False,False
+131,2021,EN,Entry,FT,Full-time,Machine Learning Developer,ML / AI,100000,USD,100000,IQ,Iraq,IRQ,Asia,IQ,Iraq,IRQ,Asia,True,50,Hybrid,S,Small,False,False
+132,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,42000,EUR,49646,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,M,Medium,False,False
+133,2021,MI,Mid,FT,Full-time,Applied Machine Learning Scientist,ML / AI,38400,USD,38400,VN,Vietnam,VNM,Asia,US,United States,USA,North America,False,100,Remote,M,Medium,False,False
+134,2021,SE,Senior,FT,Full-time,Computer Vision Engineer,ML / AI,24000,USD,24000,BR,Brazil,BRA,South America,BR,Brazil,BRA,South America,True,100,Remote,M,Medium,False,False
+135,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,S,Small,False,False
+136,2021,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,90000,USD,90000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+137,2021,MI,Mid,FT,Full-time,ML Engineer,ML / AI,7000000,JPY,63711,JP,Japan,JPN,Asia,JP,Japan,JPN,Asia,True,50,Hybrid,S,Small,False,False
+138,2021,MI,Mid,FT,Full-time,ML Engineer,ML / AI,8500000,JPY,77364,JP,Japan,JPN,Asia,JP,Japan,JPN,Asia,True,50,Hybrid,S,Small,False,False
+139,2021,SE,Senior,FT,Full-time,Principal Data Scientist,Data Scientist,220000,USD,220000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+140,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,80000,USD,80000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+141,2021,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+142,2021,SE,Senior,FT,Full-time,Data Science Manager,Management,240000,USD,240000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+143,2021,SE,Senior,FT,Full-time,Data Engineering Manager,Management,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+144,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,82500,USD,82500,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+145,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+146,2021,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,70000,EUR,82744,BE,Belgium,BEL,Europe,BE,Belgium,BEL,Europe,True,50,Hybrid,M,Medium,False,False
+147,2021,MI,Mid,FT,Full-time,Research Scientist,ML / AI,53000,EUR,62649,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,M,Medium,False,False
+148,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,90000,USD,90000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+149,2021,SE,Senior,FT,Full-time,Data Engineering Manager,Management,153000,USD,153000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+150,2021,SE,Senior,FT,Full-time,Cloud Data Engineer,Data Engineer,160000,USD,160000,BR,Brazil,BRA,South America,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+151,2021,SE,Senior,FT,Full-time,Director of Data Science,Management,168000,USD,168000,JP,Japan,JPN,Asia,JP,Japan,JPN,Asia,True,0,On-site,S,Small,False,False
+152,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+153,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,95000,CAD,75774,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,L,Large,False,False
+154,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,13400,USD,13400,UA,Ukraine,UKR,Europe,UA,Ukraine,UKR,Europe,True,100,Remote,L,Large,False,False
+155,2021,SE,Senior,FT,Full-time,Data Science Manager,Management,144000,USD,144000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+156,2021,SE,Senior,FT,Full-time,Data Science Engineer,Data Scientist,159500,CAD,127221,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,50,Hybrid,L,Large,False,False
+157,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,160000,SGD,119059,SG,Singapore,SGP,Asia,IL,Israel,ISR,Asia,False,100,Remote,M,Medium,False,False
+158,2021,MI,Mid,FT,Full-time,Applied Machine Learning Scientist,ML / AI,423000,USD,423000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,True
+159,2021,SE,Senior,FT,Full-time,Data Analytics Manager,Management,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+160,2021,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,125000,USD,125000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+161,2021,EX,Executive,FT,Full-time,Head of Data,Management,230000,USD,230000,RU,Russia,RUS,Europe,RU,Russia,RUS,Europe,True,50,Hybrid,L,Large,False,False
+162,2021,EX,Executive,FT,Full-time,Head of Data Science,Management,85000,USD,85000,RU,Russia,RUS,Europe,RU,Russia,RUS,Europe,True,0,On-site,M,Medium,False,False
+163,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,24000,EUR,28369,MT,Malta,MLT,Europe,MT,Malta,MLT,Europe,True,50,Hybrid,L,Large,False,False
+164,2021,EN,Entry,FT,Full-time,Data Science Consultant,Data Scientist,54000,EUR,63831,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,L,Large,False,False
+165,2021,EX,Executive,FT,Full-time,Director of Data Science,Management,110000,EUR,130026,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,M,Medium,False,False
+166,2021,SE,Senior,FT,Full-time,Data Specialist,Other,165000,USD,165000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+167,2021,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,80000,USD,80000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+168,2021,EX,Executive,FT,Full-time,Director of Data Science,Management,250000,USD,250000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+169,2021,EN,Entry,FT,Full-time,BI Data Analyst,Data Analyst,55000,USD,55000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,S,Small,False,False
+170,2021,MI,Mid,FT,Full-time,Data Architect,Data Engineer,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+171,2021,MI,Mid,FT,Full-time,Data Architect,Data Engineer,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+172,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,60000,GBP,82528,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,L,Large,False,False
+173,2021,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,60000,USD,60000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+174,2021,SE,Senior,FT,Full-time,Principal Data Scientist,Data Scientist,235000,USD,235000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+175,2021,SE,Senior,FT,Full-time,Research Scientist,ML / AI,51400,EUR,60757,PT,Portugal,PRT,Europe,PT,Portugal,PRT,Europe,True,50,Hybrid,L,Large,False,False
+176,2021,SE,Senior,FT,Full-time,Data Engineering Manager,Management,174000,USD,174000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+177,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,58000,MXN,2859,MX,Mexico,MEX,North America,MX,Mexico,MEX,North America,True,0,On-site,S,Small,False,False
+178,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,30400000,CLP,40038,CL,Chile,CHL,South America,CL,Chile,CHL,South America,True,100,Remote,L,Large,False,False
+179,2021,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,81000,USD,81000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,S,Small,False,False
+180,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,420000,INR,5679,IN,India,IND,Asia,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+181,2021,MI,Mid,FT,Full-time,Big Data Engineer,Data Engineer,1672000,INR,22611,IN,India,IND,Asia,IN,India,IND,Asia,True,0,On-site,L,Large,False,False
+182,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,76760,EUR,90734,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,L,Large,False,False
+183,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,22000,EUR,26005,RO,Romania,ROU,Europe,US,United States,USA,North America,False,0,On-site,L,Large,False,False
+184,2021,SE,Senior,FT,Full-time,Finance Data Analyst,Data Analyst,45000,GBP,61896,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+185,2021,MI,Mid,FL,Freelance,Machine Learning Scientist,ML / AI,12000,USD,12000,PK,Pakistan,PAK,Asia,PK,Pakistan,PAK,Asia,True,50,Hybrid,M,Medium,False,False
+186,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,4000,USD,4000,IR,Iran,IRN,Asia,IR,Iran,IRN,Asia,True,100,Remote,M,Medium,False,False
+187,2021,SE,Senior,FT,Full-time,Data Analytics Engineer,Data Analyst,50000,USD,50000,VN,Vietnam,VNM,Asia,GB,United Kingdom,GBR,Europe,False,100,Remote,M,Medium,False,False
+188,2021,EX,Executive,FT,Full-time,Data Science Consultant,Data Scientist,59000,EUR,69741,FR,France,FRA,Europe,ES,Spain,ESP,Europe,False,100,Remote,S,Small,False,False
+189,2021,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,65000,EUR,76833,RO,Romania,ROU,Europe,GB,United Kingdom,GBR,Europe,False,50,Hybrid,S,Small,False,False
+190,2021,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,74000,USD,74000,JP,Japan,JPN,Asia,JP,Japan,JPN,Asia,True,50,Hybrid,S,Small,False,False
+191,2021,SE,Senior,FT,Full-time,Data Science Manager,Management,152000,USD,152000,US,United States,USA,North America,FR,France,FRA,Europe,False,100,Remote,L,Large,False,False
+192,2021,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,21844,USD,21844,CO,Colombia,COL,South America,CO,Colombia,COL,South America,True,50,Hybrid,M,Medium,False,False
+193,2021,MI,Mid,FT,Full-time,Big Data Engineer,Data Engineer,18000,USD,18000,MD,Moldova,MDA,Europe,MD,Moldova,MDA,Europe,True,0,On-site,S,Small,False,False
+194,2021,SE,Senior,FT,Full-time,Data Science Manager,Management,174000,USD,174000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+195,2021,SE,Senior,FT,Full-time,Research Scientist,ML / AI,120500,CAD,96113,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,50,Hybrid,L,Large,False,False
+196,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,147000,USD,147000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+197,2021,EN,Entry,FT,Full-time,BI Data Analyst,Data Analyst,9272,USD,9272,KE,Kenya,KEN,Africa,KE,Kenya,KEN,Africa,True,100,Remote,S,Small,False,False
+198,2021,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,1799997,INR,24342,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,L,Large,False,False
+199,2021,SE,Senior,FT,Full-time,Data Science Manager,Management,4000000,INR,54094,IN,India,IND,Asia,US,United States,USA,North America,False,50,Hybrid,L,Large,False,False
+200,2021,EN,Entry,FT,Full-time,Data Science Consultant,Data Scientist,90000,USD,90000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+201,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,52000,EUR,61467,DE,Germany,DEU,Europe,AT,Austria,AUT,Europe,False,50,Hybrid,M,Medium,False,False
+202,2021,SE,Senior,FT,Full-time,Machine Learning Infrastructure Engineer,ML / AI,195000,USD,195000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+203,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,32000,EUR,37825,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,L,Large,False,False
+204,2021,SE,Senior,FT,Full-time,Research Scientist,ML / AI,50000,USD,50000,FR,France,FRA,Europe,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+205,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,160000,USD,160000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+206,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,69600,BRL,12901,BR,Brazil,BRA,South America,BR,Brazil,BRA,South America,True,0,On-site,S,Small,False,False
+207,2021,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+208,2021,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,165000,USD,165000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+209,2021,MI,Mid,FL,Freelance,Data Engineer,Data Engineer,20000,USD,20000,IT,Italy,ITA,Europe,US,United States,USA,North America,False,0,On-site,L,Large,False,False
+210,2021,SE,Senior,FT,Full-time,Data Analytics Manager,Management,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+211,2021,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,21000,EUR,24823,SI,Slovenia,SVN,Europe,SI,Slovenia,SVN,Europe,True,50,Hybrid,L,Large,False,False
+212,2021,MI,Mid,FT,Full-time,Research Scientist,ML / AI,48000,EUR,56738,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,S,Small,False,False
+213,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,48000,GBP,66022,HK,Hong Kong,HKG,Asia,GB,United Kingdom,GBR,Europe,False,50,Hybrid,S,Small,False,False
+214,2021,EN,Entry,FT,Full-time,Big Data Engineer,Data Engineer,435000,INR,5882,IN,India,IND,Asia,CH,Switzerland,CHE,Europe,False,0,On-site,L,Large,False,False
+215,2021,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,21000,EUR,24823,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,M,Medium,False,False
+216,2021,SE,Senior,FT,Full-time,Principal Data Engineer,Data Engineer,185000,USD,185000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+217,2021,EN,Entry,PT,Part-time,Computer Vision Engineer,ML / AI,180000,DKK,28609,DK,Denmark,DNK,Europe,DK,Denmark,DNK,Europe,True,50,Hybrid,S,Small,False,False
+218,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,76760,EUR,90734,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,L,Large,True,False
+219,2021,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,75000,EUR,88654,BE,Belgium,BEL,Europe,BE,Belgium,BEL,Europe,True,100,Remote,M,Medium,False,False
+220,2021,SE,Senior,FT,Full-time,Data Analytics Manager,Management,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+221,2021,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,180000,PLN,46597,PL,Poland,POL,Europe,PL,Poland,POL,Europe,True,100,Remote,L,Large,False,False
+222,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,85000,GBP,116914,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+223,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,2500000,INR,33808,IN,India,IND,Asia,IN,India,IND,Asia,True,0,On-site,M,Medium,False,False
+224,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,40900,GBP,56256,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+225,2021,SE,Senior,FT,Full-time,Machine Learning Scientist,ML / AI,225000,USD,225000,US,United States,USA,North America,CA,Canada,CAN,North America,False,100,Remote,L,Large,False,False
+226,2021,EX,Executive,CT,Contract,Principal Data Scientist,Data Scientist,416000,USD,416000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,True
+227,2021,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,110000,CAD,87738,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,S,Small,False,False
+228,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,75000,EUR,88654,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,L,Large,False,False
+229,2021,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+230,2021,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,90000,CAD,71786,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+231,2021,EN,Entry,FT,Full-time,Big Data Engineer,Data Engineer,1200000,INR,16228,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,L,Large,False,False
+232,2021,SE,Senior,FT,Full-time,ML Engineer,ML / AI,256000,USD,256000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+233,2021,SE,Senior,FT,Full-time,Director of Data Engineering,Management,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+234,2021,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+235,2021,MI,Mid,FT,Full-time,Data Architect,Data Engineer,180000,USD,180000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+236,2021,MI,Mid,FT,Full-time,Head of Data Science,Management,110000,USD,110000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,S,Small,False,False
+237,2021,MI,Mid,FT,Full-time,Research Scientist,ML / AI,80000,CAD,63810,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+238,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,39600,EUR,46809,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+239,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,4000,USD,4000,VN,Vietnam,VNM,Asia,VN,Vietnam,VNM,Asia,True,0,On-site,M,Medium,False,False
+240,2021,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,1600000,INR,21637,IN,India,IND,Asia,IN,India,IND,Asia,True,50,Hybrid,M,Medium,False,False
+241,2021,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,130000,CAD,103691,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,L,Large,False,False
+242,2021,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,80000,USD,80000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+243,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,110000,USD,110000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+244,2021,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,165000,USD,165000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+245,2021,EN,Entry,FT,Full-time,AI Scientist,ML / AI,1335000,INR,18053,IN,India,IND,Asia,AS,American Samoa,ASM,Oceania,False,100,Remote,S,Small,False,False
+246,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,52500,GBP,72212,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+247,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,31000,EUR,36643,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,L,Large,False,False
+248,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,108000,TRY,12103,TR,Turkey,TUR,Asia,TR,Turkey,TUR,Asia,True,0,On-site,M,Medium,False,False
+249,2021,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,70000,GBP,96282,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,50,Hybrid,L,Large,False,False
+250,2021,SE,Senior,FT,Full-time,Principal Data Analyst,Data Analyst,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+251,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,115000,USD,115000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+252,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,90000,USD,90000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+253,2021,EX,Executive,FT,Full-time,Principal Data Engineer,Data Engineer,600000,USD,600000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,True
+254,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,2100000,INR,28399,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,M,Medium,False,False
+255,2021,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,93000,USD,93000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+256,2021,SE,Senior,FT,Full-time,Big Data Architect,Data Engineer,125000,CAD,99703,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,50,Hybrid,M,Medium,False,False
+257,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,True,False
+258,2021,SE,Senior,FT,Full-time,Principal Data Scientist,Data Scientist,147000,EUR,173762,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,100,Remote,M,Medium,False,False
+259,2021,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,185000,USD,185000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+260,2021,EX,Executive,FT,Full-time,Director of Data Science,Management,120000,EUR,141846,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,0,On-site,L,Large,False,False
+261,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,130000,USD,130000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+262,2021,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,54000,EUR,63831,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,L,Large,False,False
+263,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,1250000,INR,16904,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,S,Small,False,False
+264,2021,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,4900000,INR,66265,IN,India,IND,Asia,IN,India,IND,Asia,True,0,On-site,L,Large,False,False
+265,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,21600,EUR,25532,RS,Serbia,SRB,Europe,DE,Germany,DEU,Europe,False,100,Remote,S,Small,False,False
+266,2021,SE,Senior,FT,Full-time,Lead Data Engineer,Data Engineer,160000,USD,160000,PR,Puerto Rico,PRI,North America,US,United States,USA,North America,False,50,Hybrid,S,Small,False,False
+267,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,93150,USD,93150,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+268,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,111775,USD,111775,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+269,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,250000,TRY,28016,TR,Turkey,TUR,Asia,TR,Turkey,TUR,Asia,True,100,Remote,M,Medium,False,False
+270,2021,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,55000,EUR,65013,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,M,Medium,False,False
+271,2021,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,72500,USD,72500,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+272,2021,SE,Senior,FT,Full-time,Computer Vision Engineer,ML / AI,102000,BRL,18907,BR,Brazil,BRA,South America,BR,Brazil,BRA,South America,True,0,On-site,M,Medium,False,False
+273,2021,EN,Entry,FT,Full-time,Data Science Consultant,Data Scientist,65000,EUR,76833,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,0,On-site,L,Large,False,False
+274,2021,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,85000,USD,85000,NL,Netherlands,NLD,Europe,DE,Germany,DEU,Europe,False,100,Remote,S,Small,False,False
+275,2021,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,65720,EUR,77684,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,M,Medium,False,False
+276,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+277,2021,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,58000,USD,58000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+278,2021,SE,Senior,FT,Full-time,AI Scientist,ML / AI,55000,USD,55000,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,L,Large,False,False
+279,2021,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,180000,TRY,20171,TR,Turkey,TUR,Asia,TR,Turkey,TUR,Asia,True,50,Hybrid,L,Large,False,False
+280,2021,EN,Entry,FT,Full-time,Business Data Analyst,Data Analyst,50000,EUR,59102,LU,Luxembourg,LUX,Europe,LU,Luxembourg,LUX,Europe,True,100,Remote,L,Large,False,False
+281,2021,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,112000,USD,112000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+282,2021,EN,Entry,FT,Full-time,Research Scientist,ML / AI,100000,USD,100000,JE,Jersey,JEY,Europe,CN,China,CHN,Asia,False,0,On-site,L,Large,False,False
+283,2021,MI,Mid,PT,Part-time,Data Engineer,Data Engineer,59000,EUR,69741,NL,Netherlands,NLD,Europe,NL,Netherlands,NLD,Europe,True,100,Remote,L,Large,False,False
+284,2021,SE,Senior,CT,Contract,Staff Data Scientist,Data Scientist,105000,USD,105000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+285,2021,MI,Mid,FT,Full-time,Research Scientist,ML / AI,69999,USD,69999,CZ,Czechia,CZE,Europe,CZ,Czechia,CZE,Europe,True,50,Hybrid,L,Large,False,False
+286,2021,SE,Senior,FT,Full-time,Data Science Manager,Management,7000000,INR,94665,IN,India,IND,Asia,IN,India,IND,Asia,True,50,Hybrid,L,Large,False,False
+287,2021,SE,Senior,FT,Full-time,Head of Data,Management,87000,EUR,102839,SI,Slovenia,SVN,Europe,SI,Slovenia,SVN,Europe,True,100,Remote,L,Large,False,False
+288,2021,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,109000,USD,109000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+289,2021,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,43200,EUR,51064,IT,Italy,ITA,Europe,IT,Italy,ITA,Europe,True,50,Hybrid,L,Large,False,False
+290,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+291,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,155000,USD,155000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+292,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,120600,USD,120600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+293,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,130000,USD,130000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+294,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,90000,USD,90000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+295,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+296,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+297,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,102100,USD,102100,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+298,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,84900,USD,84900,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+299,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,136620,USD,136620,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+300,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,99360,USD,99360,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+301,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,90000,GBP,117789,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+302,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,80000,GBP,104702,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+303,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,146000,USD,146000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+304,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,123000,USD,123000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+305,2022,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,40000,GBP,52351,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+306,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,99000,USD,99000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+307,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,116000,USD,116000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+308,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,106260,USD,106260,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+309,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,126500,USD,126500,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+310,2022,EX,Executive,FT,Full-time,Data Engineer,Data Engineer,242000,USD,242000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+311,2022,EX,Executive,FT,Full-time,Data Engineer,Data Engineer,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+312,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,50000,GBP,65438,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+313,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,30000,GBP,39263,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+314,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,60000,GBP,78526,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+315,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,40000,GBP,52351,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+316,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,165220,USD,165220,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+317,2022,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,35000,GBP,45807,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+318,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,120160,USD,120160,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+319,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,90320,USD,90320,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+320,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,181940,USD,181940,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+321,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,132320,USD,132320,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+322,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,220110,USD,220110,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+323,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,160080,USD,160080,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+324,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,180000,USD,180000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+325,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+326,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,124190,USD,124190,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+327,2022,EX,Executive,FT,Full-time,Data Analyst,Data Analyst,130000,USD,130000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+328,2022,EX,Executive,FT,Full-time,Data Analyst,Data Analyst,110000,USD,110000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+329,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+330,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,115500,USD,115500,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+331,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,112900,USD,112900,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+332,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,90320,USD,90320,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+333,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,112900,USD,112900,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+334,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,90320,USD,90320,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+335,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,165400,USD,165400,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+336,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,132320,USD,132320,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+337,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,167000,USD,167000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+338,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,243900,USD,243900,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+339,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,136600,USD,136600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+340,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,109280,USD,109280,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+341,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,128875,USD,128875,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+342,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,93700,USD,93700,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+343,2022,EX,Executive,FT,Full-time,Head of Data Science,Management,224000,USD,224000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+344,2022,EX,Executive,FT,Full-time,Head of Data Science,Management,167875,USD,167875,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+345,2022,EX,Executive,FT,Full-time,Analytics Engineer,Data Analyst,175000,USD,175000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+346,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,156600,USD,156600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+347,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,108800,USD,108800,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+348,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,95550,USD,95550,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+349,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,113000,USD,113000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+350,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+351,2022,SE,Senior,FT,Full-time,Data Science Manager,Management,161342,USD,161342,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+352,2022,SE,Senior,FT,Full-time,Data Science Manager,Management,137141,USD,137141,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+353,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,167000,USD,167000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+354,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,123000,USD,123000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+355,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,60000,GBP,78526,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+356,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,50000,GBP,65438,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+357,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+358,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,211500,USD,211500,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+359,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,192400,USD,192400,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+360,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,90700,USD,90700,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+361,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,130000,USD,130000,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+362,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,61300,USD,61300,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+363,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,130000,USD,130000,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,True,False
+364,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,61300,USD,61300,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,True,False
+365,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,160000,USD,160000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+366,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,138600,USD,138600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+367,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,136000,USD,136000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+368,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,58000,USD,58000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,S,Small,False,False
+369,2022,EX,Executive,FT,Full-time,Analytics Engineer,Data Analyst,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+370,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+371,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,123000,USD,123000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+372,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,189650,USD,189650,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+373,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,164996,USD,164996,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+374,2022,MI,Mid,FT,Full-time,ETL Developer,Data Engineer,50000,EUR,54957,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,0,On-site,M,Medium,False,False
+375,2022,MI,Mid,FT,Full-time,ETL Developer,Data Engineer,50000,EUR,54957,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,0,On-site,M,Medium,True,False
+376,2022,EX,Executive,FT,Full-time,Lead Data Engineer,Data Engineer,150000,CAD,118187,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,S,Small,False,False
+377,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,132000,USD,132000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+378,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,165400,USD,165400,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+379,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,208775,USD,208775,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+380,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,147800,USD,147800,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+381,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,136994,USD,136994,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+382,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,101570,USD,101570,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+383,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,128875,USD,128875,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+384,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,93700,USD,93700,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+385,2022,EX,Executive,FT,Full-time,Head of Machine Learning,Management,6000000,INR,79039,IN,India,IND,Asia,IN,India,IND,Asia,True,50,Hybrid,L,Large,False,False
+386,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,132320,USD,132320,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+387,2022,EN,Entry,FT,Full-time,Machine Learning Engineer,ML / AI,28500,GBP,37300,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,L,Large,False,False
+388,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,164000,USD,164000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+389,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,155000,USD,155000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+390,2022,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,95000,GBP,124333,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+391,2022,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,75000,GBP,98158,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+392,2022,MI,Mid,FT,Full-time,AI Scientist,ML / AI,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+393,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,112900,USD,112900,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+394,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,90320,USD,90320,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+395,2022,SE,Senior,FT,Full-time,Data Analytics Manager,Management,145000,USD,145000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+396,2022,SE,Senior,FT,Full-time,Data Analytics Manager,Management,105400,USD,105400,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+397,2022,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,80000,EUR,87932,FR,France,FRA,Europe,DE,Germany,DEU,Europe,False,100,Remote,M,Medium,False,False
+398,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,90000,GBP,117789,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+399,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,215300,USD,215300,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+400,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,158200,USD,158200,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+401,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,209100,USD,209100,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+402,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,154600,USD,154600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+403,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,115934,USD,115934,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+404,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,81666,USD,81666,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+405,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,175000,USD,175000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+406,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,75000,GBP,98158,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+407,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,58000,USD,58000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,S,Small,True,False
+408,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,183600,USD,183600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+409,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,40000,GBP,52351,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+410,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,180000,USD,180000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+411,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,55000,GBP,71982,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+412,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,35000,GBP,45807,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+413,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,60000,EUR,65949,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,M,Medium,False,False
+414,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,45000,EUR,49461,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,M,Medium,False,False
+415,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,60000,GBP,78526,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+416,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,45000,GBP,58894,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+417,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,260000,USD,260000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+418,2022,SE,Senior,FT,Full-time,Data Science Engineer,Data Scientist,60000,USD,60000,AR,Argentina,ARG,South America,MX,Mexico,MEX,North America,False,100,Remote,L,Large,False,False
+419,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,63900,USD,63900,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+420,2022,MI,Mid,FT,Full-time,Machine Learning Scientist,ML / AI,160000,USD,160000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+421,2022,MI,Mid,FT,Full-time,Machine Learning Scientist,ML / AI,112300,USD,112300,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+422,2022,MI,Mid,FT,Full-time,Data Science Manager,Management,241000,USD,241000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,True
+423,2022,MI,Mid,FT,Full-time,Data Science Manager,Management,159000,USD,159000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+424,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,180000,USD,180000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+425,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,80000,USD,80000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+426,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,82900,USD,82900,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+427,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,100800,USD,100800,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+428,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,45000,EUR,49461,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+429,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140400,USD,140400,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+430,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,30000,GBP,39263,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+431,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,40000,EUR,43966,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+432,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,30000,EUR,32974,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+433,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,80000,EUR,87932,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+434,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,70000,EUR,76940,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+435,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,80000,GBP,104702,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+436,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,70000,GBP,91614,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+437,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,60000,EUR,65949,ES,Spain,ESP,Europe,ES,Spain,ESP,Europe,True,100,Remote,M,Medium,False,False
+438,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,80000,EUR,87932,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,M,Medium,False,False
+439,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,189650,USD,189650,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,True,False
+440,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,164996,USD,164996,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,True,False
+441,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,40000,EUR,43966,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,M,Medium,False,False
+442,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,30000,EUR,32974,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,M,Medium,False,False
+443,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,75000,GBP,98158,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,False,False
+444,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,60000,GBP,78526,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,100,Remote,M,Medium,True,False
+445,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,215300,USD,215300,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+446,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,70000,EUR,76940,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,M,Medium,False,False
+447,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,209100,USD,209100,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,True,False
+448,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,154600,USD,154600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,True,False
+449,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,180000,USD,180000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+450,2022,EN,Entry,FT,Full-time,ML Engineer,ML / AI,20000,EUR,21983,PT,Portugal,PRT,Europe,PT,Portugal,PRT,Europe,True,100,Remote,L,Large,False,False
+451,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,80000,USD,80000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+452,2022,MI,Mid,FT,Full-time,Machine Learning Developer,ML / AI,100000,CAD,78791,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+453,2022,EX,Executive,FT,Full-time,Director of Data Science,Management,250000,CAD,196979,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,50,Hybrid,L,Large,False,False
+454,2022,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+455,2022,EN,Entry,FT,Full-time,Computer Vision Engineer,ML / AI,125000,USD,125000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+456,2022,MI,Mid,FT,Full-time,NLP Engineer,ML / AI,240000,CNY,37236,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+457,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,105000,USD,105000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+458,2022,SE,Senior,FT,Full-time,Lead Machine Learning Engineer,ML / AI,80000,EUR,87932,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,0,On-site,M,Medium,False,False
+459,2022,MI,Mid,FT,Full-time,Business Data Analyst,Data Analyst,1400000,INR,18442,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,M,Medium,False,False
+460,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,2400000,INR,31615,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,L,Large,False,False
+461,2022,MI,Mid,FT,Full-time,Machine Learning Infrastructure Engineer,ML / AI,53000,EUR,58255,PT,Portugal,PRT,Europe,PT,Portugal,PRT,Europe,True,50,Hybrid,L,Large,False,False
+462,2022,EN,Entry,FT,Full-time,Financial Data Analyst,Data Analyst,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+463,2022,MI,Mid,PT,Part-time,Data Engineer,Data Engineer,50000,EUR,54957,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,50,Hybrid,L,Large,False,False
+464,2022,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,1400000,INR,18442,IN,India,IND,Asia,IN,India,IND,Asia,True,100,Remote,M,Medium,False,False
+465,2022,SE,Senior,FT,Full-time,Principal Data Scientist,Data Scientist,148000,EUR,162674,DE,Germany,DEU,Europe,DE,Germany,DEU,Europe,True,100,Remote,M,Medium,False,False
+466,2022,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+467,2022,SE,Senior,FT,Full-time,Research Scientist,ML / AI,144000,USD,144000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,L,Large,False,False
+468,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,104890,USD,104890,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+469,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+470,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+471,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+472,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,50000,USD,50000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+473,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,220000,USD,220000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+474,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+475,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,140000,GBP,183228,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+476,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,70000,GBP,91614,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+477,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,185100,USD,185100,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+478,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,220000,USD,220000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+479,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,200000,USD,200000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+480,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+481,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,120000,USD,120000,AE,United Arab Emirates,ARE,Asia,AE,United Arab Emirates,ARE,Asia,True,100,Remote,S,Small,False,False
+482,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,65000,USD,65000,AE,United Arab Emirates,ARE,Asia,AE,United Arab Emirates,ARE,Asia,True,100,Remote,S,Small,False,False
+483,2022,EX,Executive,FT,Full-time,Data Engineer,Data Engineer,324000,USD,324000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+484,2022,EX,Executive,FT,Full-time,Data Engineer,Data Engineer,216000,USD,216000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+485,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,210000,USD,210000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+486,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+487,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,230000,USD,230000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+488,2022,EN,Entry,PT,Part-time,Data Scientist,Data Scientist,100000,USD,100000,DZ,Algeria,DZA,Africa,DZ,Algeria,DZA,Africa,True,50,Hybrid,M,Medium,False,False
+489,2022,MI,Mid,FL,Freelance,Data Scientist,Data Scientist,100000,USD,100000,CA,Canada,CAN,North America,US,United States,USA,North America,False,100,Remote,M,Medium,False,False
+490,2022,EN,Entry,CT,Contract,Applied Machine Learning Scientist,ML / AI,29000,EUR,31875,TN,Tunisia,TUN,Africa,CZ,Czechia,CZE,Europe,False,100,Remote,M,Medium,False,False
+491,2022,SE,Senior,FT,Full-time,Head of Data,Management,200000,USD,200000,MY,Malaysia,MYS,Asia,US,United States,USA,North America,False,100,Remote,M,Medium,False,False
+492,2022,MI,Mid,FT,Full-time,Principal Data Analyst,Data Analyst,75000,USD,75000,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,S,Small,False,False
+493,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,150000,PLN,35590,PL,Poland,POL,Europe,PL,Poland,POL,Europe,True,100,Remote,L,Large,False,False
+494,2022,SE,Senior,FT,Full-time,Machine Learning Developer,ML / AI,100000,CAD,78791,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+495,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,100000,USD,100000,BR,Brazil,BRA,South America,US,United States,USA,North America,False,100,Remote,M,Medium,False,False
+496,2022,MI,Mid,FT,Full-time,Machine Learning Scientist,ML / AI,153000,USD,153000,US,United States,USA,North America,US,United States,USA,North America,True,50,Hybrid,M,Medium,False,False
+497,2022,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,52800,EUR,58035,PK,Pakistan,PAK,Asia,DE,Germany,DEU,Europe,False,100,Remote,M,Medium,False,False
+498,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,165000,USD,165000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+499,2022,SE,Senior,FT,Full-time,Research Scientist,ML / AI,85000,EUR,93427,FR,France,FRA,Europe,FR,France,FRA,Europe,True,50,Hybrid,L,Large,False,False
+500,2022,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,66500,CAD,52396,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,L,Large,False,False
+501,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,57000,EUR,62651,NL,Netherlands,NLD,Europe,NL,Netherlands,NLD,Europe,True,100,Remote,L,Large,False,False
+502,2022,MI,Mid,FT,Full-time,Head of Data,Management,30000,EUR,32974,EE,Estonia,EST,Europe,EE,Estonia,EST,Europe,True,100,Remote,S,Small,False,False
+503,2022,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,40000,USD,40000,JP,Japan,JPN,Asia,MY,Malaysia,MYS,Asia,False,100,Remote,L,Large,False,False
+504,2022,MI,Mid,FT,Full-time,Machine Learning Engineer,ML / AI,121000,AUD,87425,AU,Australia,AUS,Oceania,AU,Australia,AUS,Oceania,True,100,Remote,L,Large,False,False
+505,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,115000,USD,115000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+506,2022,EN,Entry,FT,Full-time,Data Scientist,Data Scientist,120000,AUD,86703,AU,Australia,AUS,Oceania,AU,Australia,AUS,Oceania,True,50,Hybrid,M,Medium,False,False
+507,2022,MI,Mid,FT,Full-time,Applied Machine Learning Scientist,ML / AI,75000,USD,75000,BO,Bolivia,BOL,South America,US,United States,USA,North America,False,100,Remote,L,Large,False,False
+508,2022,MI,Mid,FT,Full-time,Research Scientist,ML / AI,59000,EUR,64849,AT,Austria,AUT,Europe,AT,Austria,AUT,Europe,True,0,On-site,L,Large,False,False
+509,2022,EN,Entry,FT,Full-time,Research Scientist,ML / AI,120000,USD,120000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+510,2022,MI,Mid,FT,Full-time,Applied Data Scientist,Data Scientist,157000,USD,157000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+511,2022,EN,Entry,FT,Full-time,Computer Vision Software Engineer,ML / AI,150000,USD,150000,AU,Australia,AUS,Oceania,AU,Australia,AUS,Oceania,True,100,Remote,S,Small,False,False
+512,2022,MI,Mid,FT,Full-time,Business Data Analyst,Data Analyst,90000,CAD,70912,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,50,Hybrid,L,Large,False,False
+513,2022,EN,Entry,FT,Full-time,Data Engineer,Data Engineer,65000,USD,65000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,S,Small,False,False
+514,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,65000,EUR,71444,IE,Ireland,IRL,Europe,IE,Ireland,IRL,Europe,True,100,Remote,S,Small,False,False
+515,2022,EN,Entry,FT,Full-time,Data Analytics Engineer,Data Analyst,20000,USD,20000,PK,Pakistan,PAK,Asia,PK,Pakistan,PAK,Asia,True,0,On-site,M,Medium,False,False
+516,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,48000,USD,48000,RU,Russia,RUS,Europe,US,United States,USA,North America,False,100,Remote,S,Small,False,False
+517,2022,SE,Senior,FT,Full-time,Data Science Manager,Management,152500,USD,152500,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+518,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,62000,EUR,68147,FR,France,FRA,Europe,FR,France,FRA,Europe,True,100,Remote,M,Medium,False,False
+519,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,115000,CHF,122346,CH,Switzerland,CHE,Europe,CH,Switzerland,CHE,Europe,True,0,On-site,L,Large,False,False
+520,2022,SE,Senior,FT,Full-time,Applied Data Scientist,Data Scientist,380000,USD,380000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,True
+521,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,88000,CAD,69336,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,100,Remote,M,Medium,False,False
+522,2022,EN,Entry,FT,Full-time,Computer Vision Engineer,ML / AI,10000,USD,10000,PT,Portugal,PRT,Europe,LU,Luxembourg,LUX,Europe,False,100,Remote,M,Medium,False,False
+523,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,20000,USD,20000,GR,Greece,GRC,Europe,GR,Greece,GRC,Europe,True,100,Remote,S,Small,False,False
+524,2022,SE,Senior,FT,Full-time,Data Analytics Lead,Management,405000,USD,405000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,True
+525,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+526,2022,SE,Senior,FT,Full-time,Applied Data Scientist,Data Scientist,177000,USD,177000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,L,Large,False,False
+527,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,78000,USD,78000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+528,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,135000,USD,135000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+529,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+530,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,90320,USD,90320,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+531,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,85000,USD,85000,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,0,On-site,M,Medium,False,False
+532,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,75000,USD,75000,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,0,On-site,M,Medium,False,False
+533,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,214000,USD,214000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+534,2022,SE,Senior,FT,Full-time,Machine Learning Engineer,ML / AI,192600,USD,192600,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+535,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,266400,USD,266400,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+536,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,213120,USD,213120,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+537,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,112900,USD,112900,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+538,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,155000,USD,155000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+539,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,141300,USD,141300,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+540,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,102100,USD,102100,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+541,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,115934,USD,115934,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+542,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,81666,USD,81666,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+543,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,206699,USD,206699,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+544,2022,MI,Mid,FT,Full-time,Data Engineer,Data Engineer,99100,USD,99100,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+545,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,130000,USD,130000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+546,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,115000,USD,115000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+547,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,110500,USD,110500,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+548,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,130000,USD,130000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+549,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,99050,USD,99050,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+550,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,160000,USD,160000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+551,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,205300,USD,205300,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,False,False
+552,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140400,USD,140400,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,L,Large,True,False
+553,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,176000,USD,176000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+554,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,144000,USD,144000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+555,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,200100,USD,200100,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+556,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,160000,USD,160000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+557,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,145000,USD,145000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+558,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,70500,USD,70500,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+559,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,205300,USD,205300,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+560,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140400,USD,140400,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+561,2022,SE,Senior,FT,Full-time,Analytics Engineer,Data Analyst,205300,USD,205300,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+562,2022,SE,Senior,FT,Full-time,Analytics Engineer,Data Analyst,184700,USD,184700,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+563,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,175100,USD,175100,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+564,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,140250,USD,140250,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+565,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,116150,USD,116150,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+566,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,54000,USD,54000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+567,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+568,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,50000,GBP,65438,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+569,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,80000,USD,80000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+570,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+571,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,210000,USD,210000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+572,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+573,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+574,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,69000,USD,69000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+575,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,210000,USD,210000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+576,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+577,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,210000,USD,210000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+578,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,150075,USD,150075,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+579,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,100000,USD,100000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+580,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,25000,USD,25000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+581,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,126500,USD,126500,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+582,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,106260,USD,106260,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+583,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,220110,USD,220110,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+584,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,160080,USD,160080,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+585,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,105000,USD,105000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+586,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,110925,USD,110925,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+587,2022,MI,Mid,FT,Full-time,Data Analyst,Data Analyst,35000,GBP,45807,GB,United Kingdom,GBR,Europe,GB,United Kingdom,GBR,Europe,True,0,On-site,M,Medium,False,False
+588,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,140000,USD,140000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+589,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,99000,USD,99000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,True,False
+590,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,60000,USD,60000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+591,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,192564,USD,192564,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+592,2022,SE,Senior,FT,Full-time,Data Architect,Data Engineer,144854,USD,144854,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+593,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,230000,USD,230000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+594,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+595,2022,SE,Senior,FT,Full-time,Data Analytics Manager,Management,150260,USD,150260,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+596,2022,SE,Senior,FT,Full-time,Data Analytics Manager,Management,109280,USD,109280,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+597,2022,SE,Senior,FT,Full-time,Data Scientist,Data Scientist,210000,USD,210000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+598,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,170000,USD,170000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,True,False
+599,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,160000,USD,160000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+600,2022,MI,Mid,FT,Full-time,Data Scientist,Data Scientist,130000,USD,130000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+601,2022,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,67000,USD,67000,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,0,On-site,M,Medium,False,False
+602,2022,EN,Entry,FT,Full-time,Data Analyst,Data Analyst,52000,USD,52000,CA,Canada,CAN,North America,CA,Canada,CAN,North America,True,0,On-site,M,Medium,False,False
+603,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,154000,USD,154000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+604,2022,SE,Senior,FT,Full-time,Data Engineer,Data Engineer,126000,USD,126000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+605,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,129000,USD,129000,US,United States,USA,North America,US,United States,USA,North America,True,0,On-site,M,Medium,False,False
+606,2022,SE,Senior,FT,Full-time,Data Analyst,Data Analyst,150000,USD,150000,US,United States,USA,North America,US,United States,USA,North America,True,100,Remote,M,Medium,False,False
+607,2022,MI,Mid,FT,Full-time,AI Scientist,ML / AI,200000,USD,200000,IN,India,IND,Asia,US,United States,USA,North America,False,100,Remote,L,Large,False,False
