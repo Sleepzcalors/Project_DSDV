@@ -8,14 +8,14 @@ remote-work arrangement relate to data/IT salaries (2020-2025).
 
 | Member | Student ID | Role | Ownership |
 |---|---|---|---|
-| Member 1 (Leader) | [ID] | Data Engineer & Architecture | Problem framing, data acquisition/cleaning, repository, schedule |
-| Member 2 | [ID] | Data Analyst & Content Lead | Research questions, EDA, statistics, proposal/report writing |
-| Member 3 | [ID] | UI/UX & Visualization Lead | Wireframes, chart selection, interaction design, dashboard UI |
+| Mai Hoàng Gia Bảo (Leader) | [ITDSIU25005] | Data Engineer & Architecture | Problem framing, data acquisition/cleaning, repository, schedule |
+| Vũ Tiến Dũng | [ITDSIU25012] | Data Analyst & Content Lead | Research questions, EDA, statistics, proposal/report writing |
+| Huỳnh Bá Dũng | [ITDSIU25011] | UI/UX & Visualization Lead | Wireframes, chart selection, interaction design, dashboard UI |
 
 ## Data
 
-- **Source:** Kaggle - [fill in: dataset title and URL] (`salaries.csv`), 105,434 rows x 11 columns, work years 2020-2025.
-- **Retrieved:** [fill in date] - **License:** [fill in license shown on the Kaggle page].
+- **Source:** Kaggle - [(https://www.kaggle.com/datasets/arnabchaki/data-science-salaries-2025/data)] (`salaries.csv`), 105,434 rows x 11 columns, work years 2020-2025.
+- **Retrieved:** [14/10/2026] - **License:** [(http://opendatacommons.org/licenses/dbcl/1.0/)].
 - The raw file is kept untouched in `data/raw/`. All changes happen in code, never by hand in the CSV.
 - **About half of the rows (50.3%) are exact duplicates.** They are flagged (`is_duplicate`), not deleted. The
   default analysis view excludes them (52,437 rows). See `docs/DATA_DICTIONARY.md` for this and other limits.
