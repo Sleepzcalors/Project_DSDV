@@ -4,7 +4,7 @@
 
 | Weeks | Milestone | Lead | Done when |
 |---|---|---|---|
-| 1-2 | Topic approved, data acquired and cleaned, proposal submitted | M1 + M2 | `ds_salaries_clean.csv` + CLEANING_LOG merged to `main` |
+| 1-2 | Topic approved, data acquired and cleaned, proposal submitted | M1 + M2 | `salaries_clean.csv` + CLEANING_LOG merged to `main` |
 | 3-4 | EDA and statistical comparisons (role / experience / remote / year) | M2 | Notebook `01_eda.ipynb` answers the 4 decision questions with numbers |
 | 5-6 | Three alternative layouts sketched, one selected | M3 | Wireframes reviewed by all three; layout decision recorded in an issue |
 | 7-8 | Core dashboard (filters, distribution view, heatmap, summary table) | M1 + M3 | **Functional prototype - due the week after the midterm** |
@@ -17,14 +17,14 @@
 |---|---|
 | Acquire raw dataset, record source | Done (add retrieval date + license to README) |
 | Validate raw data (missing, codes, FX consistency) | Done - see CLEANING_LOG |
-| Cleaning pipeline `src/data_cleaning.py` (re-runnable, no silent deletions) | Done |
+| Cleaning pipeline `src/data_cleaning.py` (re-runnable, no silent deletions); switched to `salaries.csv` | Done |
 | Enrichment: labels, country names / ISO-3 / region, role families, flags | Done |
 | Data dictionary + automated sanity tests | Done |
 | QA figures (heatmap / box+strip / scatter - no line or bar) | Done |
-| Create GitHub repo, push this folder, protect `main` | **To do** |
-| Invite M2 and M3, create issues from the table above | **To do** |
+| Create GitHub repo and push the project | Done (agreement: nobody pushes directly to `main`) |
+| Invite M2 and M3, enable branch protection on `main`, create issues from the table above | **To do** |
 | Verify dataset license on Kaggle, fill in README | **To do** |
-| Review role-family mapping with M2 (`src/lookups.py`) | **To do** |
+| Review the role-family keyword rules with M2 (`src/lookups.py`, audit table in CLEANING_LOG) | **To do** |
 | Dashboard skeleton (framework choice, app structure) | Next - weeks 7-8 |
 
 ## 3. Git workflow
@@ -38,9 +38,11 @@
 
 ## 4. Hand-off checklist
 
-**To Member 2 (EDA):** use `data/processed/ds_salaries_clean.csv`; read `docs/DATA_DICTIONARY.md` first.
-Run each analysis with and without `is_duplicate` and `is_salary_outlier` rows and report whether
-conclusions change. Use medians. Skip comparisons on groups under 10 rows.
+**To Member 2 (EDA):** use `data/processed/salaries_clean.csv`; read `docs/DATA_DICTIONARY.md` first.
+Default view = non-duplicate rows (`is_duplicate == False`, 52,437 rows). Re-run key results with the
+duplicates and the `is_salary_outlier` rows included and report whether conclusions change. Use medians.
+Skip comparisons on groups under 30 rows. Compare years only within a role family (the role mix changed a lot
+in 2024-2025).
 
 **To Member 3 (visualization):** chart policy is **no line, no bar**. Suggested encodings:
 
@@ -49,9 +51,16 @@ conclusions change. Use medians. Skip comparisons on groups under 10 rows.
 | Salary distribution by role / experience | Box or violin + strip/beeswarm |
 | Role x experience salary | Heatmap (median salary; cell opacity or annotation = sample size) |
 | Remote ratio vs salary | Strip/beeswarm or scatter with jitter |
-| Country comparison | Choropleth on `company_iso3`, grey out n < 10 |
+| Country comparison | Choropleth on `company_iso3`, grey out n < 30 |
 | Role composition by region/size | Treemap or sunburst |
 | Change over years (2020-2022) | Line-free options: small-multiple box plots per year, or heatmap role x year |
 
 Note: the proposal PDF (Section 6) lists an optional "year-over-year salary trend line" - switch it to the
 small-multiple / heatmap option above so the proposal matches the chart policy.
+
+## 5. Dataset change note (important for the final report)
+
+The proposal PDF describes the earlier dataset (`ds_salaries.csv`, 607 rows, 2020-2022, no duplicates issue).
+The project now uses `salaries.csv` (105,434 rows, 2020-2025, 50.3% exact duplicates). The final report and
+presentation must describe **this** dataset: source/URL, retrieval date, license, row counts, the duplicate
+decision and the limits listed in `DATA_DICTIONARY.md`.

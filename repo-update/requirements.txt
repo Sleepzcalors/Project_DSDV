@@ -1,0 +1,6 @@
+# Lower bounds are conservative; the pipeline was tested with
+# pandas 3.0, numpy 2.0, matplotlib 3.11, seaborn 0.13.
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+seaborn>=0.12

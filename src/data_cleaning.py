@@ -1,11 +1,11 @@
-"""Data-preparation pipeline for the Data Science Job Salaries dashboard.
+"""Data-preparation pipeline for the salaries dashboard.
 
 Run from the repository root:
 
     python src/data_cleaning.py
 
-Reads   data/raw/ds_salaries.csv
-Writes  data/processed/ds_salaries_clean.csv
+Reads   data/raw/salaries.csv
+Writes  data/processed/salaries_clean.csv
         docs/CLEANING_LOG.md   (every decision + row counts, regenerated each run)
 
 Design rule: NOTHING is silently deleted. Questionable rows (duplicates,
@@ -20,14 +20,18 @@ import pandas as pd
 import lookups as L
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_PATH = ROOT / "data" / "raw" / "ds_salaries.csv"
-OUT_PATH = ROOT / "data" / "processed" / "ds_salaries_clean.csv"
+RAW_PATH = ROOT / "data" / "raw" / "salaries.csv"
+OUT_PATH = ROOT / "data" / "processed" / "salaries_clean.csv"
 LOG_PATH = ROOT / "docs" / "CLEANING_LOG.md"
 
 # ---- Pipeline switches (change here, re-run, and the log updates itself) ----
 DROP_DUPLICATES = False   # False = keep and flag; True = remove flagged rows
 IQR_FACTOR = 1.5          # Tukey fences for the salary-outlier flag
-FX_SPREAD_WARN = 0.15     # warn if implied FX rate varies >15% inside a currency
+FX_SPREAD_WARN = 0.15     # warn if implied FX rate varies >15% inside one currency-year
+
+ORIGINAL_COLS = ["work_year", "experience_level", "employment_type", "job_title", "salary",
+                 "salary_currency", "salary_in_usd", "employee_residence", "remote_ratio",
+                 "company_location", "company_size"]
 
 log_steps = []            # (step, what we did, rows after, note)
 
@@ -54,9 +58,10 @@ def main() -> None:
     # ------------------------------------------------------------------ 2
     unnamed = [c for c in df.columns if c.startswith("Unnamed")]
     df = df.drop(columns=unnamed)
+    assert list(df.columns) == ORIGINAL_COLS, f"Unexpected columns: {list(df.columns)}"
     df.insert(0, "record_id", np.arange(1, len(df) + 1))
-    record("2. Index", f"Dropped export index column {unnamed}; added stable `record_id` (1..N)",
-           len(df), "No employee ID exists in the source, so record_id is only a row key.")
+    record("2. Key", "Checked the 11 expected columns; added stable `record_id` (1..N)", len(df),
+           "The source has no respondent ID, so record_id is only a row key.")
 
     # ------------------------------------------------------------------ 3
     n_missing = int(df.isna().sum().sum())
@@ -65,22 +70,23 @@ def main() -> None:
     assert set(df.employment_type) <= set(L.EMPLOYMENT_LABELS)
     assert set(df.company_size) <= set(L.COMPANY_SIZE_LABELS)
     assert set(df.remote_ratio) <= set(L.REMOTE_LABELS)
-    assert df.work_year.between(2020, 2022).all()
+    assert df.work_year.between(2020, 2026).all()
     assert (df.salary > 0).all() and (df.salary_in_usd > 0).all()
     usd = df[df.salary_currency == "USD"]
     assert (usd.salary == usd.salary_in_usd).all(), "USD rows must have salary == salary_in_usd"
     record("3. Validate", "Checked missing values, allowed codes, year range, positive salaries, "
-           "USD rows consistent", len(df), f"Missing values: {n_missing}. All checks passed.")
+           "USD rows consistent", len(df),
+           f"Missing values: {n_missing}. Years {df.work_year.min()}-{df.work_year.max()}. All checks passed.")
 
-    # FX consistency: implied rate = salary_in_usd / salary should be stable per currency
+    # FX consistency: the implied rate (salary_in_usd / salary) should be stable inside a currency-year
     fx = (df.assign(fx=df.salary_in_usd / df.salary)
-            .groupby("salary_currency")["fx"].agg(["min", "median", "max", "count"]))
-    fx["count"] = fx["count"].astype(int)
+            .groupby(["salary_currency", "work_year"])["fx"].agg(["min", "median", "max", "count"]))
     fx["spread_%"] = ((fx["max"] / fx["min"] - 1) * 100).round(1)
-    fx_flag = fx[fx["spread_%"] > FX_SPREAD_WARN * 100]
-    record("3b. FX check", "Computed implied FX rate (`salary_in_usd / salary`) per currency",
-           len(df), "All currencies within the tolerance; `salary_in_usd` is trusted as the "
-           "comparison field." if fx_flag.empty else f"Check currencies: {list(fx_flag.index)}")
+    n_fx_bad = int((fx["spread_%"] > FX_SPREAD_WARN * 100).sum())
+    record("3b. FX check", "Computed implied FX rate (`salary_in_usd / salary`) per currency and year",
+           len(df), f"{len(fx)} currency-year groups; {n_fx_bad} with spread > {FX_SPREAD_WARN:.0%}. "
+           "`salary_in_usd` is trusted as the comparison field." if n_fx_bad == 0 else
+           f"{n_fx_bad} currency-year groups exceed the spread tolerance - see table below.")
 
     # ------------------------------------------------------------------ 4
     df["experience_label"] = df.experience_level.map(L.EXPERIENCE_LABELS)
@@ -101,44 +107,49 @@ def main() -> None:
            f"{df.same_country.mean():.1%} of rows have employee residence == company location.")
 
     # ------------------------------------------------------------------ 6
-    df["role_family"] = df.job_title.map(L.ROLE_FAMILY)
-    assert df.role_family.notna().all(), "Unmapped job titles"
-    record("6. Role taxonomy", f"Grouped {df.job_title.nunique()} raw job titles into "
-           f"{df.role_family.nunique()} role families (`role_family`)", len(df),
-           "Raw `job_title` is kept for drill-down. Mapping lives in `src/lookups.py`.")
+    titles = pd.Series(df.job_title.unique())
+    cleaned = titles.map(L.clean_title)
+    n_fixed = int((titles != cleaned).sum())
+    df["job_title_clean"] = df.job_title.map(dict(zip(titles, cleaned)))
+    fam_map = {t: L.classify_role(t) for t in df.job_title_clean.unique()}
+    df["role_family"] = df.job_title_clean.map(fam_map)
+    record("6. Role taxonomy", f"Cleaned titles ({n_fixed} fixed: whitespace/typos) and grouped "
+           f"{df.job_title_clean.nunique()} titles into {df.role_family.nunique()} role families "
+           "with ordered keyword rules", len(df),
+           f"`Other` holds {(df.role_family == 'Other').mean():.1%} of rows. Rules live in "
+           "`src/lookups.py`; see the audit table below.")
 
     # ------------------------------------------------------------------ 7
-    key = ["work_year", "experience_level", "employment_type", "job_title", "salary",
-           "salary_currency", "salary_in_usd", "employee_residence", "remote_ratio",
-           "company_location", "company_size"]
-    df["is_duplicate"] = df.duplicated(subset=key, keep="first")
+    df["is_duplicate"] = df.duplicated(subset=ORIGINAL_COLS, keep="first")
     n_dup = int(df.is_duplicate.sum())
     if DROP_DUPLICATES:
         df = df[~df.is_duplicate].copy()
         dup_note = f"{n_dup} repeated rows REMOVED (DROP_DUPLICATES=True)."
     else:
-        dup_note = (f"{n_dup} repeated rows kept and flagged. The source has no respondent ID, so "
-                    "identical rows can be different people with the same round salary. "
-                    "Run a sensitivity check (with vs. without) in the EDA.")
+        dup_note = (f"{n_dup:,} repeated rows ({n_dup / n_raw:.1%}) kept and flagged. The source has no "
+                    "respondent ID, so identical rows might be different people - but the share is far "
+                    "too high to ignore. Analysis default: exclude flagged rows, and report whether "
+                    "conclusions change when they are included.")
     record("7. Duplicates", "Flagged rows identical to an earlier row on all 11 original fields",
            len(df), dup_note)
 
     # ------------------------------------------------------------------ 8
-    grp = df.groupby("experience_level")["salary_in_usd"]
-    q1, q3 = grp.transform(lambda s: s.quantile(0.25)), grp.transform(lambda s: s.quantile(0.75))
-    iqr = q3 - q1
-    lo, hi = q1 - IQR_FACTOR * iqr, q3 + IQR_FACTOR * iqr
+    base = df[~df.is_duplicate]                       # fences computed WITHOUT repeated rows
+    q = base.groupby("experience_level")["salary_in_usd"].quantile([0.25, 0.75]).unstack()
+    iqr = q[0.75] - q[0.25]
+    lo = df.experience_level.map(q[0.25] - IQR_FACTOR * iqr)
+    hi = df.experience_level.map(q[0.75] + IQR_FACTOR * iqr)
     df["is_salary_outlier"] = (df.salary_in_usd < lo) | (df.salary_in_usd > hi)
     record("8. Outliers", f"Flagged salaries outside Tukey fences ({IQR_FACTOR} x IQR) within each "
-           "experience level", len(df),
-           f"{int(df.is_salary_outlier.sum())} rows flagged, kept. Max salary = "
-           f"${int(df.salary_in_usd.max()):,}. Inspect before reporting averages; prefer medians.")
+           "experience level (fences computed on non-duplicate rows)", len(df),
+           f"{int(df.is_salary_outlier.sum()):,} rows flagged, kept. Max salary = "
+           f"${int(df.salary_in_usd.max()):,}. Prefer medians when reporting.")
 
     # ------------------------------------------------------------------ 9
     order = ["record_id", "work_year",
              "experience_level", "experience_label",
              "employment_type", "employment_label",
-             "job_title", "role_family",
+             "job_title", "job_title_clean", "role_family",
              "salary", "salary_currency", "salary_in_usd",
              "employee_residence", "employee_country", "employee_iso3", "employee_region",
              "company_location", "company_country", "company_iso3", "company_region",
@@ -156,38 +167,76 @@ def main() -> None:
     print(f"Log written  : {LOG_PATH.relative_to(ROOT)}")
 
 
+def size_table(df: pd.DataFrame, col: str, order=None) -> pd.DataFrame:
+    """Row counts per category: all rows vs. non-duplicate rows."""
+    allr = df.groupby(col).size().rename("rows")
+    nd = df[~df.is_duplicate].groupby(col).size().rename("non_duplicate_rows")
+    out = pd.concat([allr, nd], axis=1).fillna(0).astype(int)
+    out["duplicate_share"] = (1 - out["non_duplicate_rows"] / out["rows"]).map("{:.0%}".format)
+    if order is not None:
+        out = out.reindex(order)
+    else:
+        out = out.sort_values("rows", ascending=False)
+    return out.rename_axis(col)
+
+
 def write_log(df: pd.DataFrame, fx: pd.DataFrame, n_raw: int, n_dup: int) -> None:
+    nd = df[~df.is_duplicate]
     out = ["# Cleaning Log", "",
            "_Generated by `src/data_cleaning.py` - do not edit by hand; change the pipeline and re-run._", "",
-           f"**Raw rows:** {n_raw} | **Clean rows:** {len(df)} | **Rows flagged as duplicate:** {n_dup} | "
-           f"**Rows flagged as salary outlier:** {int(df.is_salary_outlier.sum())}", "",
+           f"**Raw rows:** {n_raw:,} | **Clean rows:** {len(df):,} | **Rows flagged as duplicate:** {n_dup:,} "
+           f"({n_dup / n_raw:.1%}) | **Non-duplicate rows:** {len(nd):,} | "
+           f"**Rows flagged as salary outlier:** {int(df.is_salary_outlier.sum()):,}", "",
            "## Steps", "",
            "| Step | Action | Rows after | Note |", "|---|---|---|---|"]
     for step, action, n, note in log_steps:
-        out.append(f"| {step} | {action} | {n} | {note} |")
+        out.append(f"| {step} | {action} | {n:,} | {note} |")
 
-    out += ["", "## Implied FX rates per currency (`salary_in_usd / salary`)", "",
-            md_table(fx.rename_axis("currency").round(4)), ""]
+    max_spread = float(fx["spread_%"].max())
+    common = [c for c in df.salary_currency.value_counts().index if c != "USD"][:6]
+    fx_year = (fx.reset_index().query("salary_currency in @common")
+                 .pivot(index="salary_currency", columns="work_year", values="median").round(4))
+    fx_year = fx_year.reindex(common).rename_axis("currency")
+    fx_year.columns = [str(c) for c in fx_year.columns]
+    out += ["", "## Currency conversion check",
+            "", f"The implied rate (`salary_in_usd / salary`) varies by at most **{max_spread:.1f}%** inside any "
+            "currency-year, i.e. each year uses one fixed rate per currency. Rates do drift between years "
+            "(table below: USD per 1 unit, 6 most common non-USD currencies), which is expected. "
+            "Figure `qa_3_fx_scatter.png` shows the same check visually.", "",
+            md_table(fx_year.fillna("")), ""]
 
-    fam = (df.groupby(["role_family", "experience_label"]).size().unstack(fill_value=0)
-             .reindex(columns=L.EXPERIENCE_ORDER, fill_value=0))
-    fam["total"] = fam.sum(axis=1)
-    out += ["## Subgroup sizes: role family x experience level", "",
-            "Cells below ~10 rows are too small for stable comparisons - the dashboard should warn "
-            "the user or hide them.", "",
-            md_table(fam.rename_axis("role_family")), ""]
+    out += ["## Rows per year (all vs. non-duplicate)", "",
+            "Duplicates are concentrated in the newer years; 2020-2021 are thin either way.", "",
+            md_table(size_table(df, "work_year", sorted(df.work_year.unique()))), ""]
 
-    out += ["## Other group sizes", ""]
-    for col in ["work_year", "employment_label", "remote_label", "company_size_label", "company_region"]:
-        vc = df[col].value_counts().rename("rows").to_frame().rename_axis(col)
-        out += [f"**{col}**", "", md_table(vc), ""]
+    def pivot(d):
+        p = (d.groupby(["role_family", "experience_label"]).size().unstack(fill_value=0)
+               .reindex(columns=L.EXPERIENCE_ORDER, fill_value=0))
+        p["total"] = p.sum(axis=1)
+        return p.sort_values("total", ascending=False).rename_axis("role_family")
+    out += ["## Subgroup sizes: role family x experience level (non-duplicate rows)", "",
+            "Cells below ~30 rows are too small for stable comparisons - the dashboard should warn "
+            "the user or hide them.", "", md_table(pivot(nd)), ""]
 
-    top = (df.groupby("company_country").size().sort_values(ascending=False).head(10)
-             .rename("rows").to_frame().rename_axis("company_country"))
-    n_small = int((df.groupby("company_country").size() < 10).sum())
-    out += ["**Top-10 company countries**", "", md_table(top), "",
-            f"{n_small} of {df.company_country.nunique()} company countries have fewer than 10 rows "
-            "- a choropleth should grey them out or show a 'low sample' marker.", ""]
+    out += ["## Role-family audit (review the rules in `src/lookups.py` against this)", ""]
+    for fam in L.ROLE_FAMILIES:
+        sub = df[df.role_family == fam]
+        top = sub.job_title_clean.value_counts().head(6)
+        out.append(f"- **{fam}** ({len(sub):,} rows, {sub.job_title_clean.nunique()} titles): "
+                   + "; ".join(f"{k} ({v:,})" for k, v in top.items()))
+    out.append("")
+
+    out += ["## Other group sizes (all vs. non-duplicate)", ""]
+    for col, order in [("experience_label", L.EXPERIENCE_ORDER), ("employment_label", None),
+                       ("remote_label", L.REMOTE_ORDER), ("company_size_label", L.COMPANY_SIZE_ORDER),
+                       ("company_region", None)]:
+        out += [f"**{col}**", "", md_table(size_table(df, col, order)), ""]
+
+    cc = size_table(df, "company_country").head(10)
+    nd_counts = nd.groupby("company_country").size()
+    out += ["**Top-10 company countries**", "", md_table(cc), "",
+            f"{int((nd_counts < 30).sum())} of {df.company_country.nunique()} company countries have fewer "
+            "than 30 non-duplicate rows - a choropleth should grey them out or show a 'low sample' marker.", ""]
 
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     LOG_PATH.write_text("\n".join(out), encoding="utf-8")

@@ -2,11 +2,17 @@
 
 Run from the repo root:   python tests/test_cleaning.py     (or `pytest` if installed)
 """
+import sys
 from pathlib import Path
+
 import pandas as pd
 
-CLEAN = Path(__file__).resolve().parents[1] / "data" / "processed" / "ds_salaries_clean.csv"
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "ds_salaries.csv"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+import lookups as L  # noqa: E402
+
+CLEAN = ROOT / "data" / "processed" / "salaries_clean.csv"
+RAW = ROOT / "data" / "raw" / "salaries.csv"
 
 
 def load():
@@ -36,6 +42,16 @@ def test_every_row_has_geo_and_role_family():
     for c in ["employee_iso3", "company_iso3", "company_region", "role_family"]:
         assert d[c].notna().all(), c
     assert d.company_iso3.str.len().eq(3).all()
+    assert set(d.role_family) <= set(L.ROLE_FAMILIES)
+
+
+def test_role_rules_leave_few_unclassified():
+    share_other = (load().role_family == "Other").mean()
+    assert share_other < 0.10, f"'Other' share is {share_other:.1%} - check ROLE_RULES in lookups.py"
+
+
+def test_known_typo_fixed():
+    assert "Data Analist" not in set(load().job_title_clean)
 
 
 def test_usd_rows_consistent():
