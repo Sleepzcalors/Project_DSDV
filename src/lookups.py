@@ -17,66 +17,52 @@ COMPANY_SIZE_ORDER = ["Small", "Medium", "Large"]
 REMOTE_LABELS = {0: "On-site", 50: "Hybrid", 100: "Remote"}
 REMOTE_ORDER = ["On-site", "Hybrid", "Remote"]
 
-# --- Job-title taxonomy: 50 raw titles -> 6 role families -------------------
-# Editable on purpose. The pipeline asserts that every raw title is mapped.
-ROLE_FAMILY = {
-    # Data Scientist
-    "Data Scientist": "Data Scientist",
-    "Applied Data Scientist": "Data Scientist",
-    "Lead Data Scientist": "Data Scientist",
-    "Principal Data Scientist": "Data Scientist",
-    "Staff Data Scientist": "Data Scientist",
-    "Data Science Engineer": "Data Scientist",
-    "Data Science Consultant": "Data Scientist",
-    # Data Analyst
-    "Data Analyst": "Data Analyst",
-    "BI Data Analyst": "Data Analyst",
-    "Business Data Analyst": "Data Analyst",
-    "Finance Data Analyst": "Data Analyst",
-    "Financial Data Analyst": "Data Analyst",
-    "Lead Data Analyst": "Data Analyst",
-    "Marketing Data Analyst": "Data Analyst",
-    "Principal Data Analyst": "Data Analyst",
-    "Product Data Analyst": "Data Analyst",
-    "Data Analytics Engineer": "Data Analyst",
-    "Analytics Engineer": "Data Analyst",
-    # Data Engineer / Architect
-    "Data Engineer": "Data Engineer",
-    "Big Data Engineer": "Data Engineer",
-    "Cloud Data Engineer": "Data Engineer",
-    "ETL Developer": "Data Engineer",
-    "Lead Data Engineer": "Data Engineer",
-    "Principal Data Engineer": "Data Engineer",
-    "Data Architect": "Data Engineer",
-    "Big Data Architect": "Data Engineer",
-    # Machine Learning / AI / Research
-    "Machine Learning Engineer": "ML / AI",
-    "ML Engineer": "ML / AI",
-    "Lead Machine Learning Engineer": "ML / AI",
-    "Machine Learning Developer": "ML / AI",
-    "Machine Learning Infrastructure Engineer": "ML / AI",
-    "Machine Learning Scientist": "ML / AI",
-    "Applied Machine Learning Scientist": "ML / AI",
-    "AI Scientist": "ML / AI",
-    "NLP Engineer": "ML / AI",
-    "Computer Vision Engineer": "ML / AI",
-    "Computer Vision Software Engineer": "ML / AI",
-    "3D Computer Vision Researcher": "ML / AI",
-    "Research Scientist": "ML / AI",
-    # Management / Leadership
-    "Data Science Manager": "Management",
-    "Data Analytics Manager": "Management",
-    "Data Engineering Manager": "Management",
-    "Machine Learning Manager": "Management",
-    "Director of Data Engineering": "Management",
-    "Director of Data Science": "Management",
-    "Head of Data": "Management",
-    "Head of Data Science": "Management",
-    "Head of Machine Learning": "Management",
-    "Data Analytics Lead": "Management",
-    # Unclassifiable
-    "Data Specialist": "Other",
+# --- Job-title cleaning and role families ----------------------------------
+# The raw file has ~350 distinct titles, so families are assigned by ORDERED
+# keyword rules (first match wins) instead of a hand-made dictionary.
+# Order matters: e.g. "Head of AI" must hit Management before ML / AI.
+import re
+
+TITLE_FIXES = {
+    "Data Analist": "Data Analyst",     # typo in the source
 }
+
+ROLE_RULES = [
+    ("Management", r"manager|director|head of|chief|\bvp\b|vice president|product owner|\blead$"),
+    ("ML / AI", r"machine learning|\bml\b|\bai\b|artificial intelligence|\bnlp\b|computer vision|"
+                r"machine vision|deep learning|\bllm\b|genai|mlops|prompt engineer|conversational ai|"
+                r"chatbot|research scientist|research engineer|applied scientist|applied research"),
+    ("Data Engineer", r"data engineer|\betl\b|\belt\b|data pipeline|data architect|"
+                      r"big data (engineer|developer|architect)|data platform|data infrastructure|"
+                      r"data integrat|dataops|data devops|databricks|data modeler|data developer|"
+                      r"database|azure data|aws data|cloud data|scala spark"),
+    ("Data Management", r"governance|data quality|master data|data management|data integrity|"
+                        r"data operations|data strateg|data specialist|data consultant|data archivist|"
+                        r"data steward"),
+    ("Data Scientist", r"data scien|decision scientist|statistician|statistical programmer"),
+    ("Data Analyst", r"analyst|analist|analytics|analysis|business intelligence|\bbi\b|power bi|tableau|"
+                     r"visuali[sz]ation|reporting|data reporter|insight"),
+    ("Software / IT Engineering", r"engineer|developer|architect|devops|programmer|administrator|"
+                                  r"\bsre\b|technician|technical|member of technical staff"),
+]
+ROLE_FAMILIES = [fam for fam, _ in ROLE_RULES] + ["Other"]
+_COMPILED = [(fam, re.compile(rx)) for fam, rx in ROLE_RULES]
+
+
+def clean_title(title: str) -> str:
+    """Collapse whitespace and apply known typo fixes."""
+    t = " ".join(str(title).split())
+    return TITLE_FIXES.get(t, t)
+
+
+def classify_role(title: str) -> str:
+    """Return the role family of a (cleaned) job title; 'Other' if no rule matches."""
+    t = title.lower()
+    for fam, rx in _COMPILED:
+        if rx.search(t):
+            return fam
+    return "Other"
+
 
 # --- ISO-3166 alpha-2 -> (country name, ISO alpha-3, region) -----------------
 # alpha-3 is what Plotly choropleth maps expect. Region is a coarse continent
@@ -141,4 +127,46 @@ COUNTRIES = {
     "UA": ("Ukraine", "UKR", "Europe"),
     "US": ("United States", "USA", "North America"),
     "VN": ("Vietnam", "VNM", "Asia"),
+    "AD": ("Andorra", "AND", "Europe"),
+    "AM": ("Armenia", "ARM", "Asia"),
+    "BA": ("Bosnia and Herzegovina", "BIH", "Europe"),
+    "BM": ("Bermuda", "BMU", "North America"),
+    "BS": ("Bahamas", "BHS", "North America"),
+    "CD": ("DR Congo", "COD", "Africa"),
+    "CF": ("Central African Republic", "CAF", "Africa"),
+    "CR": ("Costa Rica", "CRI", "North America"),
+    "CY": ("Cyprus", "CYP", "Europe"),
+    "DO": ("Dominican Republic", "DOM", "North America"),
+    "EC": ("Ecuador", "ECU", "South America"),
+    "EG": ("Egypt", "EGY", "Africa"),
+    "FI": ("Finland", "FIN", "Europe"),
+    "GE": ("Georgia", "GEO", "Asia"),
+    "GH": ("Ghana", "GHA", "Africa"),
+    "GI": ("Gibraltar", "GIB", "Europe"),
+    "ID": ("Indonesia", "IDN", "Asia"),
+    "JM": ("Jamaica", "JAM", "North America"),
+    "JO": ("Jordan", "JOR", "Asia"),
+    "KR": ("South Korea", "KOR", "Asia"),
+    "KW": ("Kuwait", "KWT", "Asia"),
+    "LB": ("Lebanon", "LBN", "Asia"),
+    "LT": ("Lithuania", "LTU", "Europe"),
+    "LV": ("Latvia", "LVA", "Europe"),
+    "MU": ("Mauritius", "MUS", "Africa"),
+    "NO": ("Norway", "NOR", "Europe"),
+    "OM": ("Oman", "OMN", "Asia"),
+    "PE": ("Peru", "PER", "South America"),
+    "QA": ("Qatar", "QAT", "Asia"),
+    "RW": ("Rwanda", "RWA", "Africa"),
+    "SA": ("Saudi Arabia", "SAU", "Asia"),
+    "SE": ("Sweden", "SWE", "Europe"),
+    "SK": ("Slovakia", "SVK", "Europe"),
+    "SV": ("El Salvador", "SLV", "North America"),
+    "TH": ("Thailand", "THA", "Asia"),
+    "TW": ("Taiwan", "TWN", "Asia"),
+    "UG": ("Uganda", "UGA", "Africa"),
+    "UZ": ("Uzbekistan", "UZB", "Asia"),
+    "VE": ("Venezuela", "VEN", "South America"),
+    "XK": ("Kosovo", "XKX", "Europe"),   # not an official ISO code; may not render on some map libraries
+    "ZA": ("South Africa", "ZAF", "Africa"),
+    "ZM": ("Zambia", "ZMB", "Africa"),
 }
