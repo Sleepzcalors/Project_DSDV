@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data &amp; IT Salary Explorer</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--mut:#667085;--line:#d8dce3;--blue:#003f72;--acc:#d9621f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1d2029;--ink:#e8eaf0;--mut:#9aa3b2;--line:#363b4a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:12px 16px 4px}h1{font-size:17px;margin:0}header p{margin:2px 0 0;color:var(--mut);font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;padding:8px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.bar label{display:flex;flex-direction:column;font-size:11px;color:var(--mut)}
+select,button{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}.chk{flex-direction:row!important;align-items:center;gap:4px;align-self:flex-end;padding-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:10px 16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}.kpi b{display:block;font-size:20px}.kpi span{color:var(--mut);font-size:11px}
+.tabs{display:flex;gap:6px;padding:0 16px}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{display:none;padding:10px 16px 20px}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:12px;overflow-x:auto}
+.card h2{font-size:13px;margin:0 0 2px}.card small{color:var(--mut)}
+svg text{fill:var(--ink);font-size:11px;pointer-events:none}svg .mut{fill:var(--mut)}svg .hit{cursor:pointer}svg .hit:hover{stroke:var(--acc);stroke-width:2}
+#tip{position:fixed;pointer-events:none;background:#111;color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;display:none;z-index:9;max-width:260px}
+.note{color:var(--mut);font-size:11px;padding:0 16px 16px}
+</style></head><body>
+<header><h1>Data &amp; IT Salary Explorer</h1><p>Self-reported salaries (USD), 2020-2025. Medians, not means. Groups with n &lt; 30 are hidden. Associations only - not predictions for individuals.</p></header>
+<div class="bar" id="bar"></div>
+<div class="kpis" id="kpis"></div>
+<div class="tabs" id="tabs"></div>
+<div class="panel on" id="p0"><div class="card"><h2>Median salary: role family &times; experience</h2><small>Click a cell to filter the whole dashboard.</small><svg id="heat"></svg></div>
+<div class="card"><h2>Salary distribution by role family</h2><small>Box = middle 50%, orange = median, whiskers = 1.5&times;IQR.</small><svg id="box"></svg></div></div>
+<div class="panel" id="p1"><div class="card"><h2>Median salary by company country</h2><small>Dot size = number of records; only countries with n &ge; 30. Click a dot to filter by that country.</small><svg id="dots"></svg></div></div>
+<div class="panel" id="p2"><div class="card"><h2>Median salary: role family &times; year</h2><small>Years differ in sample mix - compare within a role family. Click a cell to filter.</small><svg id="yheat"></svg></div></div>
+<div class="note">Source: Kaggle salary dataset, cleaned by <code>src/data_cleaning.py</code>. Default view excludes exact duplicate rows (see the checkbox). Findings and limits: <code>docs/EDA_FINDINGS.md</code>.</div>
+<div id="tip"></div>
+<script>
+/*DATA*/
+const L=DATA.L,N=DATA.p.length,MIN=30,S={e:-1,r:-1,m:-1,s:-1,g:-1,c:-1,y:-1,dup:false};
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',tip=$('tip');
+const FILT=[['e','Experience','exp'],['r','Role family','role'],['m','Remote','remote'],['s','Company size','size'],['g','Region','region'],['y','Year','years']];
+$('bar').innerHTML=FILT.map(([k,t,l])=>`<label>${t}<select data-k="${k}"><option value="-1">All</option>${L[l].map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>`).join('')+
+ `<label>Country<select data-k="c"><option value="-1">All</option>${L.country.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="dup">include duplicates</label><button id="reset" style="align-self:flex-end">Reset</button>`;
+$('bar').onchange=e=>{const t=e.target;if(t.id==='dup')S.dup=t.checked;else S[t.dataset.k]=+t.value;draw()};
+$('reset').onclick=()=>{Object.keys(S).forEach(k=>S[k]=k==='dup'?false:-1);$('dup').checked=false;syncSel();draw()};
+function syncSel(){document.querySelectorAll('select[data-k]').forEach(s=>s.value=S[s.dataset.k])}
+const T=['Overview','Countries','Over time'];$('tabs').innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}" data-i="${i}">${t}</button>`).join('');
+$('tabs').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',j==i));document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',j==i));draw()};
+const D2={e:DATA.e,r:DATA.r,m:DATA.m,s:DATA.s,g:DATA.g,c:DATA.c,y:DATA.y};
+function rows(skip=[]){const o=[];for(let i=0;i<N;i++){if(!S.dup&&DATA.d[i])continue;let ok=true;for(const k in D2){if(S[k]>=0&&!skip.includes(k)&&D2[k][i]!==S[k]){ok=false;break}}if(ok)o.push(i)}return o}
+const q=(a,p)=>{const x=(a.length-1)*p,f=Math.floor(x);return a[f]+(a[Math.min(f+1,a.length-1)]-a[f])*(x-f)};
+const sorted=a=>Float64Array.from(a).sort();
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US'),k=v=>Math.round(v/1000)+'k';
+function el(t,a,p,tx){const e=document.createElementNS(NS,t);for(const n in a)e.setAttribute(n,a[n]);if(tx!=null)e.textContent=tx;p&&p.appendChild(e);return e}
+function tipOn(e,h){e.addEventListener('mousemove',v=>{tip.style.display='block';tip.innerHTML=h;tip.style.left=Math.min(v.clientX+12,innerWidth-270)+'px';tip.style.top=v.clientY+12+'px'});e.addEventListener('mouseleave',()=>tip.style.display='none')}
+function group(idx,key){const g={};for(const i of idx){const kk=key(i);(g[kk]=g[kk]||[]).push(DATA.p[i])}return g}
+function color(v,lo,hi){const t=Math.max(0,Math.min(1,(v-lo)/(hi-lo||1)));const a=[238,243,250],b=[0,63,114];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`}
+function heat(id,rowK,colK,rl,cl,skip,pick){
+  const svg=$(id);svg.innerHTML='';const idx=rows(skip),g=group(idx,i=>D2[rowK][i]+'|'+D2[colK][i]);
+  const W=Math.max(520,cl.length*95+190),H=rl.length*50+50;svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const med={};let lo=1e9,hi=0;for(const x in g){if(g[x].length>=MIN){const m=q(sorted(g[x]),.5);med[x]=m;lo=Math.min(lo,m);hi=Math.max(hi,m)}}
+  cl.forEach((c,j)=>el('text',{x:180+j*95+47,y:16,'text-anchor':'middle'},svg,c));
+  rl.forEach((r,i)=>{el('text',{x:172,y:50+i*50+4,'text-anchor':'end'},svg,r);
+    cl.forEach((c,j)=>{const key=i+'|'+j,n=(g[key]||[]).length,sel=(S[rowK]===i||S[rowK]<0)&&(S[colK]===j||S[colK]<0)&&(S[rowK]>=0||S[colK]>=0);
+      const rect=el('rect',{x:180+j*95,y:26+i*50,width:92,height:46,rx:4,class:'hit',fill:med[key]?color(med[key],lo,hi):'rgba(128,128,128,.15)',stroke:sel?'#d9621f':'none','stroke-width':2},svg);
+      const cx=180+j*95+46;if(med[key]){el('text',{x:cx,y:26+i*50+22,'text-anchor':'middle',style:`fill:${(med[key]-lo)/(hi-lo||1)>.5?'#fff':'#1f2430'}`},svg,k(med[key]));el('text',{x:cx,y:26+i*50+36,'text-anchor':'middle',style:`fill:${(med[key]-lo)/(hi-lo||1)>.5?'#dbe6f1':'#667085'};font-size:9px`},svg,'n='+n.toLocaleString())}
+      else el('text',{x:cx,y:26+i*50+28,'text-anchor':'middle',class:'mut'},svg,n?'n<30':'-');
+      tipOn(rect,`<b>${r} / ${c}</b><br>${med[key]?'Median '+usd(med[key]):'Too few records'}<br>n = ${n.toLocaleString()}`);
+      rect.onclick=()=>{pick(i,j);syncSel();draw()}})})}
+function box(){const svg=$('box');svg.innerHTML='';const g=group(rows(['r']),i=>DATA.r[i]);
+  const L2=Object.keys(g).filter(x=>g[x].length>=MIN).map(x=>{const a=sorted(g[x]),q1=q(a,.25),q3=q(a,.75),i=q3-q1;return{r:+x,n:a.length,q1,m:q(a,.5),q3,lo:a.find(v=>v>=q1-1.5*i),hi:[...a].reverse().find(v=>v<=q3+1.5*i)}}).sort((a,b)=>b.m-a.m);
+  const W=720,H=L2.length*34+50,X0=190,mx=Math.max(...L2.map(d=>d.hi),1),sx=v=>X0+v/mx*(W-X0-20);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:10,y2:H-26,stroke:'var(--line)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
+  L2.forEach((d,i)=>{const y=20+i*34;el('text',{x:X0-8,y:y+14,'text-anchor':'end'},svg,L.role[d.r]);el('line',{x1:sx(d.lo),x2:sx(d.hi),y1:y+10,y2:y+10,stroke:'#8a93a3'},svg);
+    const b=el('rect',{x:sx(d.q1),y:y,width:Math.max(2,sx(d.q3)-sx(d.q1)),height:20,fill:S.r===d.r?'#6f9fc6':'#cfe0ef',stroke:'#8a93a3',class:'hit'},svg);el('line',{x1:sx(d.m),x2:sx(d.m),y1:y,y2:y+20,stroke:'#d9621f','stroke-width':3},svg);
+    tipOn(b,`<b>${L.role[d.r]}</b><br>Median ${usd(d.m)}<br>IQR ${usd(d.q1)} - ${usd(d.q3)}<br>n = ${d.n.toLocaleString()}`);b.onclick=()=>{S.r=S.r===d.r?-1:d.r;syncSel();draw()}})}
+function dots(){const svg=$('dots');svg.innerHTML='';const g=group(rows(['c','g']),i=>DATA.c[i]);
+  const L2=Object.keys(g).filter(x=>g[x].length>=MIN).map(x=>({c:+x,n:g[x].length,m:q(sorted(g[x]),.5)})).sort((a,b)=>b.m-a.m);
+  const W=720,H=L2.length*22+50,X0=190,mx=Math.max(...L2.map(d=>d.m),1)*1.08,sx=v=>X0+v/mx*(W-X0-30);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:6,y2:H-26,stroke:'var(--line)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
+  L2.forEach((d,i)=>{const y=20+i*22;el('text',{x:X0-8,y:y+4,'text-anchor':'end'},svg,L.country[d.c]);
+    const c=el('circle',{cx:sx(d.m),cy:y,r:Math.min(11,2+Math.sqrt(d.n)/5),fill:S.c===d.c?'#d9621f':'#003f72','fill-opacity':.8,class:'hit'},svg);
+    tipOn(c,`<b>${L.country[d.c]}</b><br>Median ${usd(d.m)}<br>n = ${d.n.toLocaleString()}`);c.onclick=()=>{S.c=S.c===d.c?-1:d.c;syncSel();draw()}})}
+function kpis(){const idx=rows(),a=sorted(idx.map(i=>DATA.p[i])),n=a.length;
+  const rem=n?idx.filter(i=>DATA.m[i]===2).length/n:0,us=n?idx.filter(i=>L.country[DATA.c[i]]==='United States').length/n:0;
+  $('kpis').innerHTML=[[n.toLocaleString(),'records in view'],[n>=MIN?usd(q(a,.5)):'n<30','median salary'],[n>=MIN?usd(q(a,.25))+' - '+usd(q(a,.75)):'-','middle 50% (IQR)'],[(rem*100).toFixed(0)+'% / '+(us*100).toFixed(0)+'%','fully remote / US employer']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('')}
+function draw(){kpis();
+  heat('heat','r','e',L.role,L.exp,['r','e'],(i,j)=>{S.r=S.r===i&&S.e===j?-1:i;S.e=S.r<0?-1:j});
+  box();dots();
+  heat('yheat','r','y',L.role,L.years,['r','y'],(i,j)=>{S.r=S.r===i&&S.y===j?-1:i;S.y=S.r<0?-1:j})}
+draw();
+</script></body></html>
