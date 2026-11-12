@@ -27,6 +27,17 @@
 | Review the role-family keyword rules with M2 (`src/lookups.py`, audit table in CLEANING_LOG) | **To do** |
 | Dashboard skeleton (framework choice, app structure) | Next - weeks 7-8 |
 
+## 2b. Member 2 checklist (Data Analyst & Content Lead)
+
+| Task | Status |
+|---|---|
+| `notebooks/01_eda.ipynb`: four decision questions, tests, adjusted models, sensitivity checks | Done (draft - re-run and review) |
+| Figures `docs/figures/eda_*.png` (heatmap / box / dot plots only) | Done |
+| Numbers in `docs/EDA_RESULTS.md`, narrative in `docs/EDA_FINDINGS.md` | Done (review wording) |
+| Check what is inside the `Management` family (2023 vs 2025 title mix) before quoting its +25% | **To do** |
+| Review role-family keyword rules with M1 and agree the final list | **To do** |
+| Turn `EDA_FINDINGS.md` into the report's Results and Limitations sections | **To do** |
+
 ## 3. Git workflow
 
 - `main` - always runnable; only changed through pull requests (enable branch protection).
