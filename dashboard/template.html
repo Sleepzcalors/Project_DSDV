@@ -20,15 +20,19 @@ button{cursor:pointer}.chk{flex-direction:row!important;align-items:center;gap:4
 svg text{fill:var(--ink);font-size:11px;pointer-events:none}svg .mut{fill:var(--mut)}svg .hit{cursor:pointer}svg .hit:hover{stroke:var(--acc);stroke-width:2}
 #tip{position:fixed;pointer-events:none;background:#111;color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;display:none;z-index:9;max-width:260px}
 .note{color:var(--mut);font-size:11px;padding:0 16px 16px}
+svg .dim{opacity:.2}.sub{transition:opacity .6s}.pins{display:flex;gap:10px;padding:0 16px 6px;flex-wrap:wrap}.pin{flex:1;min-width:230px;background:var(--card);border:2px dashed var(--acc);border-radius:8px;padding:6px 10px;font-size:12px}.pin b{font-size:16px;display:block}.pin button{font-size:11px;padding:1px 6px}.opt{display:flex;gap:18px;padding:6px 16px 0;flex-wrap:wrap}body.all .panel{display:block}
 </style></head><body>
-<header><h1>Data &amp; IT Salary Explorer</h1><p>Self-reported salaries (USD), 2020-2025. Medians, not means. Groups with n &lt; 30 are hidden. Associations only - not predictions for individuals.</p></header>
+<header><h1>Data &amp; IT Salary Explorer</h1><p>Self-reported salaries (USD), 2020-2025. Medians, not means. Groups with n &lt; 30 are shown faint (low n). Associations only - not predictions for individuals.</p></header>
 <div class="bar" id="bar"></div>
 <div class="kpis" id="kpis"></div>
+<div class="pins" id="pins"></div>
 <div class="tabs" id="tabs"></div>
+<div class="opt"><label><input type="checkbox" id="all-t"> Show all views side by side (hover a role to highlight it everywhere)</label><label><input type="checkbox" id="split-t"> Split Over-time view by experience</label></div>
 <div class="panel on" id="p0"><div class="card"><h2>Median salary: role family &times; experience</h2><small>Click a cell to filter the whole dashboard.</small><svg id="heat"></svg></div>
 <div class="card"><h2>Salary distribution by role family</h2><small>Box = middle 50%, orange = median, whiskers = 1.5&times;IQR.</small><svg id="box"></svg></div></div>
-<div class="panel" id="p1"><div class="card"><h2>Median salary by company country</h2><small>Dot size = number of records; only countries with n &ge; 30. Click a dot to filter by that country.</small><svg id="dots"></svg></div></div>
+<div class="panel" id="p1"><div class="card"><h2>Median salary by company country</h2><small>Dot size = number of records; full colour = n &ge; 30; faint grey = fewer records (low n, shown not hidden). Click a dot to filter by that country.</small><svg id="dots"></svg></div></div>
 <div class="panel" id="p2"><div class="card"><h2>Median salary: role family &times; year</h2><small>Years differ in sample mix - compare within a role family. Click a cell to filter.</small><svg id="yheat"></svg></div></div>
+<div class="card" id="splitcard" style="display:none;margin:0 16px 12px"><h2>Over time, split by experience level</h2><small>Each cell splits into Entry, Mid / Senior, Executive. The pooled view stays in the Over time panel for side-by-side comparison. Click a sub-cell to filter.</small><div id="mix" class="note" style="padding:4px 0"></div><svg id="split"></svg></div>
 <div class="note">Source: Kaggle salary dataset, cleaned by <code>src/data_cleaning.py</code>. Default view excludes exact duplicate rows (see the checkbox). Findings and limits: <code>docs/EDA_FINDINGS.md</code>.</div>
 <div id="tip"></div>
 <script>
@@ -55,35 +59,53 @@ function color(v,lo,hi){const t=Math.max(0,Math.min(1,(v-lo)/(hi-lo||1)));const 
 function heat(id,rowK,colK,rl,cl,skip,pick){
   const svg=$(id);svg.innerHTML='';const idx=rows(skip),g=group(idx,i=>D2[rowK][i]+'|'+D2[colK][i]);
   const W=Math.max(520,cl.length*95+190),H=rl.length*50+50;svg.setAttribute('width',W);svg.setAttribute('height',H);
-  const med={};let lo=1e9,hi=0;for(const x in g){if(g[x].length>=MIN){const m=q(sorted(g[x]),.5);med[x]=m;lo=Math.min(lo,m);hi=Math.max(hi,m)}}
+  const med={},low={};let lo=1e9,hi=0;for(const x in g){if(g[x].length>=MIN){const m=q(sorted(g[x]),.5);med[x]=m;lo=Math.min(lo,m);hi=Math.max(hi,m)}else low[x]=q(sorted(g[x]),.5)}
   cl.forEach((c,j)=>el('text',{x:180+j*95+47,y:16,'text-anchor':'middle'},svg,c));
   rl.forEach((r,i)=>{el('text',{x:172,y:50+i*50+4,'text-anchor':'end'},svg,r);
     cl.forEach((c,j)=>{const key=i+'|'+j,n=(g[key]||[]).length,sel=(S[rowK]===i||S[rowK]<0)&&(S[colK]===j||S[colK]<0)&&(S[rowK]>=0||S[colK]>=0);
-      const rect=el('rect',{x:180+j*95,y:26+i*50,width:92,height:46,rx:4,class:'hit',fill:med[key]?color(med[key],lo,hi):'rgba(128,128,128,.15)',stroke:sel?'#d9621f':'none','stroke-width':2},svg);
+      const rect=el('rect',{x:180+j*95,y:26+i*50,width:92,height:46,rx:4,class:'hit','data-r':i,fill:med[key]?color(med[key],lo,hi):'rgba(128,128,128,.15)',stroke:sel?'#d9621f':'none','stroke-width':2},svg);
       const cx=180+j*95+46;if(med[key]){el('text',{x:cx,y:26+i*50+22,'text-anchor':'middle',style:`fill:${(med[key]-lo)/(hi-lo||1)>.5?'#fff':'#1f2430'}`},svg,k(med[key]));el('text',{x:cx,y:26+i*50+36,'text-anchor':'middle',style:`fill:${(med[key]-lo)/(hi-lo||1)>.5?'#dbe6f1':'#667085'};font-size:9px`},svg,'n='+n.toLocaleString())}
-      else el('text',{x:cx,y:26+i*50+28,'text-anchor':'middle',class:'mut'},svg,n?'n<30':'-');
-      tipOn(rect,`<b>${r} / ${c}</b><br>${med[key]?'Median '+usd(med[key]):'Too few records'}<br>n = ${n.toLocaleString()}`);
+      else{el('text',{x:cx,y:26+i*50+22,'text-anchor':'middle',style:'fill:#667085;opacity:.6'},svg,low[key]!=null?'~'+k(low[key]):'-');if(n)el('text',{x:cx,y:26+i*50+36,'text-anchor':'middle',style:'fill:#667085;opacity:.6;font-size:9px'},svg,'n='+n+' (low)')}
+      tipOn(rect,`<b>${r} / ${c}</b><br>${med[key]?'Median '+usd(med[key]):(n?'Low n, shown faint: ~'+usd(low[key]):'No records')}<br>n = ${n.toLocaleString()}`);
       rect.onclick=()=>{pick(i,j);syncSel();draw()}})})}
 function box(){const svg=$('box');svg.innerHTML='';const g=group(rows(['r']),i=>DATA.r[i]);
   const L2=Object.keys(g).filter(x=>g[x].length>=MIN).map(x=>{const a=sorted(g[x]),q1=q(a,.25),q3=q(a,.75),i=q3-q1;return{r:+x,n:a.length,q1,m:q(a,.5),q3,lo:a.find(v=>v>=q1-1.5*i),hi:[...a].reverse().find(v=>v<=q3+1.5*i)}}).sort((a,b)=>b.m-a.m);
   const W=720,H=L2.length*34+50,X0=190,mx=Math.max(...L2.map(d=>d.hi),1),sx=v=>X0+v/mx*(W-X0-20);svg.setAttribute('width',W);svg.setAttribute('height',H);
   for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:10,y2:H-26,stroke:'var(--line)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
   L2.forEach((d,i)=>{const y=20+i*34;el('text',{x:X0-8,y:y+14,'text-anchor':'end'},svg,L.role[d.r]);el('line',{x1:sx(d.lo),x2:sx(d.hi),y1:y+10,y2:y+10,stroke:'#8a93a3'},svg);
-    const b=el('rect',{x:sx(d.q1),y:y,width:Math.max(2,sx(d.q3)-sx(d.q1)),height:20,fill:S.r===d.r?'#6f9fc6':'#cfe0ef',stroke:'#8a93a3',class:'hit'},svg);el('line',{x1:sx(d.m),x2:sx(d.m),y1:y,y2:y+20,stroke:'#d9621f','stroke-width':3},svg);
+    const b=el('rect',{x:sx(d.q1),y:y,width:Math.max(2,sx(d.q3)-sx(d.q1)),height:20,fill:S.r===d.r?'#6f9fc6':'#cfe0ef',stroke:'#8a93a3',class:'hit','data-r':d.r},svg);el('line',{x1:sx(d.m),x2:sx(d.m),y1:y,y2:y+20,stroke:'#d9621f','stroke-width':3},svg);
     tipOn(b,`<b>${L.role[d.r]}</b><br>Median ${usd(d.m)}<br>IQR ${usd(d.q1)} - ${usd(d.q3)}<br>n = ${d.n.toLocaleString()}`);b.onclick=()=>{S.r=S.r===d.r?-1:d.r;syncSel();draw()}})}
 function dots(){const svg=$('dots');svg.innerHTML='';const g=group(rows(['c','g']),i=>DATA.c[i]);
-  const L2=Object.keys(g).filter(x=>g[x].length>=MIN).map(x=>({c:+x,n:g[x].length,m:q(sorted(g[x]),.5)})).sort((a,b)=>b.m-a.m);
+  const L2a=Object.keys(g).map(x=>({c:+x,n:g[x].length,m:q(sorted(g[x]),.5)}));const L2=L2a.filter(d=>d.n>=MIN).concat(L2a.filter(d=>d.n<MIN).sort((a,b)=>b.n-a.n).slice(0,25)).sort((a,b)=>b.m-a.m);
   const W=720,H=L2.length*22+50,X0=190,mx=Math.max(...L2.map(d=>d.m),1)*1.08,sx=v=>X0+v/mx*(W-X0-30);svg.setAttribute('width',W);svg.setAttribute('height',H);
   for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:6,y2:H-26,stroke:'var(--line)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
-  L2.forEach((d,i)=>{const y=20+i*22;el('text',{x:X0-8,y:y+4,'text-anchor':'end'},svg,L.country[d.c]);
-    const c=el('circle',{cx:sx(d.m),cy:y,r:Math.min(11,2+Math.sqrt(d.n)/5),fill:S.c===d.c?'#d9621f':'#003f72','fill-opacity':.8,class:'hit'},svg);
-    tipOn(c,`<b>${L.country[d.c]}</b><br>Median ${usd(d.m)}<br>n = ${d.n.toLocaleString()}`);c.onclick=()=>{S.c=S.c===d.c?-1:d.c;syncSel();draw()}})}
+  L2.forEach((d,i)=>{const y=20+i*22;el('text',{x:X0-8,y:y+4,'text-anchor':'end'},svg,L.country[d.c]+(d.n<MIN?` (n=${d.n})`:''));
+    const lw=d.n<MIN,c=el('circle',{cx:sx(d.m),cy:y,r:lw?3:Math.min(11,2+Math.sqrt(d.n)/5),fill:S.c===d.c?'#d9621f':(lw?'#8a93a3':'#003f72'),'fill-opacity':lw?.45:.8,class:'hit'},svg);
+    tipOn(c,`<b>${L.country[d.c]}</b><br>Median ${usd(d.m)}<br>n = ${d.n.toLocaleString()}${lw?'<br><i>low n - treat with caution</i>':''}`);c.onclick=()=>{S.c=S.c===d.c?-1:d.c;syncSel();draw()}})}
 function kpis(){const idx=rows(),a=sorted(idx.map(i=>DATA.p[i])),n=a.length;
   const rem=n?idx.filter(i=>DATA.m[i]===2).length/n:0,us=n?idx.filter(i=>L.country[DATA.c[i]]==='United States').length/n:0;
   $('kpis').innerHTML=[[n.toLocaleString(),'records in view'],[n>=MIN?usd(q(a,.5)):'n<30','median salary'],[n>=MIN?usd(q(a,.25))+' - '+usd(q(a,.75)):'-','middle 50% (IQR)'],[(rem*100).toFixed(0)+'% / '+(us*100).toFixed(0)+'%','fully remote / US employer']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('')}
+function split(){const on=$('split-t').checked;$('splitcard').style.display=on?'':'none';if(!on)return;
+  const svg=$('split');svg.innerHTML='';const idx=rows(['r','y','e']),g=group(idx,i=>DATA.r[i]+'|'+DATA.y[i]+'|'+DATA.e[i]),R=L.role,Y=L.years;
+  const W=Math.max(520,Y.length*95+190),H=R.length*50+50;svg.setAttribute('width',W);svg.setAttribute('height',H);
+  let lo=1e9,hi=0;const med={};for(const x in g){if(g[x].length>=MIN){med[x]=q(sorted(g[x]),.5);lo=Math.min(lo,med[x]);hi=Math.max(hi,med[x])}}
+  Y.forEach((c,j)=>el('text',{x:180+j*95+47,y:16,'text-anchor':'middle'},svg,c));
+  R.forEach((r,i)=>{el('text',{x:172,y:50+i*50+4,'text-anchor':'end'},svg,r);Y.forEach((c,j)=>L.exp.forEach((ex,e)=>{const key=i+'|'+j+'|'+e,n=(g[key]||[]).length,x=180+j*95+(e%2)*46,y=26+i*50+(e>>1)*23;
+    const rc=el('rect',{x,y,width:44,height:21,rx:2,class:'hit sub','data-r':i,fill:med[key]?color(med[key],lo,hi):'rgba(128,128,128,.15)',style:'opacity:0'},svg);requestAnimationFrame(()=>requestAnimationFrame(()=>rc.style.opacity=1));
+    if(med[key])el('text',{x:x+22,y:y+14,'text-anchor':'middle',style:`font-size:9px;fill:${(med[key]-lo)/(hi-lo||1)>.5?'#fff':'#1f2430'}`},svg,k(med[key]));
+    tipOn(rc,`<b>${r} / ${c} / ${ex}</b><br>${med[key]?'Median '+usd(med[key]):'Too few records'}<br>n = ${n.toLocaleString()}`);rc.onclick=()=>{S.r=i;S.y=j;S.e=e;syncSel();draw()}}))});
+  $('mix').textContent='Experience mix (Senior share of records, current filters): '+Y.map((y,j)=>{const t=idx.filter(i=>DATA.y[i]===j);return t.length?`${y}: ${(t.filter(i=>DATA.e[i]===2).length/t.length*100).toFixed(0)}%`:null}).filter(Boolean).join(' | ')}
+const PIN=[null,null];
+const desc=()=>{const p=[];FILT.forEach(([kk,t,l])=>{if(S[kk]>=0)p.push(L[l][S[kk]])});if(S.c>=0)p.push(L.country[S.c]);if(S.dup)p.push('incl. duplicates');return p.join(' / ')||'All records'};
+function pin(i){const a=sorted(rows().map(x=>DATA.p[x])),n=a.length,r=Math.sqrt(n)*1.96;
+  PIN[i]={d:desc(),n,m:n?q(a,.5):null,q1:n?q(a,.25):null,q3:n?q(a,.75):null,ci:n>=MIN?[a[Math.max(Math.floor((n-r)/2)-1,0)],a[Math.min(Math.ceil(1+(n+r)/2)-1,n-1)]]:null};drawPins()}
+function drawPins(){const[A,B]=PIN;$('pins').innerHTML=[0,1].map(i=>{const p=PIN[i],nm='AB'[i];return p?`<div class="pin"><b>Pin ${nm}: ${p.ci?usd(p.m):'n&lt;30'}</b>${p.d}<br>n = ${p.n.toLocaleString()}${p.ci?` | 95% CI ${usd(p.ci[0])} - ${usd(p.ci[1])} | IQR ${usd(p.q1)} - ${usd(p.q3)}`:''} <button data-u="${i}">remove</button></div>`:`<div class="pin" style="opacity:.75">Pin ${nm}: <button data-p="${i}">pin current view as ${nm}</button></div>`}).join('')+(A&&B&&A.ci&&B.ci?`<div class="pin" style="border-style:solid"><b>B vs A: ${((B.m/A.m-1)*100).toFixed(1)}%</b>difference in medians (descriptive, not adjusted for role mix, country, etc.)</div>`:'')}
+$('pins').onclick=e=>{const b=e.target;if(b.dataset.p!=null)pin(+b.dataset.p);if(b.dataset.u!=null){PIN[+b.dataset.u]=null;drawPins()}};
+$('all-t').onchange=e=>{document.body.classList.toggle('all',e.target.checked);draw()};$('split-t').onchange=draw;
+document.addEventListener('mouseover',e=>{const r=e.target.getAttribute&&e.target.getAttribute('data-r');document.querySelectorAll('svg [data-r]').forEach(n=>n.classList.toggle('dim',r!=null&&n.getAttribute('data-r')!==r))});
 function draw(){kpis();
   heat('heat','r','e',L.role,L.exp,['r','e'],(i,j)=>{S.r=S.r===i&&S.e===j?-1:i;S.e=S.r<0?-1:j});
   box();dots();
-  heat('yheat','r','y',L.role,L.years,['r','y'],(i,j)=>{S.r=S.r===i&&S.y===j?-1:i;S.y=S.r<0?-1:j})}
-draw();
+  heat('yheat','r','y',L.role,L.years,['r','y'],(i,j)=>{S.r=S.r===i&&S.y===j?-1:i;S.y=S.r<0?-1:j});split()}
+drawPins();draw();
 </script></body></html>
