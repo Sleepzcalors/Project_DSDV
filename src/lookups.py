@@ -1,3 +1,5 @@
+#src/lookups.py
+#Cung cấp nhãn, quy tắc phân loại Job Title và thông tin quốc gia.
 """Lookup tables used by the data-preparation pipeline.
 
 Keeping every mapping here (instead of hard-coding it inside the pipeline)
@@ -24,9 +26,10 @@ REMOTE_ORDER = ["On-site", "Hybrid", "Remote"]
 import re
 
 TITLE_FIXES = {
-    "Data Analist": "Data Analyst",     # typo in the source
+    "Data Analist": "Data Analyst",     # sửa lỗi chính tả có trong file gốc
 }
 
+#QUAN TRỌNG, các quy tắc phân loại Job Title được đặt theo thứ tự ưu tiên, vì các tiêu đề có thể khớp với nhiều quy tắc. Quy tắc đầu tiên khớp sẽ được áp dụng.
 ROLE_RULES = [
     ("Management", r"manager|director|head of|chief|\bvp\b|vice president|product owner|\blead$"),
     ("ML / AI", r"machine learning|\bml\b|\bai\b|artificial intelligence|\bnlp\b|computer vision|"
@@ -50,13 +53,13 @@ _COMPILED = [(fam, re.compile(rx)) for fam, rx in ROLE_RULES]
 
 
 def clean_title(title: str) -> str:
-    """Collapse whitespace and apply known typo fixes."""
+    """Loại bỏ các khoảng trống thừa và áp dụng các sửa đổi lỗi chính tả."""
     t = " ".join(str(title).split())
     return TITLE_FIXES.get(t, t)
 
 
 def classify_role(title: str) -> str:
-    """Return the role family of a (cleaned) job title; 'Other' if no rule matches."""
+    """Trả về nhóm vai trò của một tiêu đề công việc (cleaned); 'Other' nếu không có quy tắc nào khớp."""
     t = title.lower()
     for fam, rx in _COMPILED:
         if rx.search(t):
@@ -67,6 +70,7 @@ def classify_role(title: str) -> str:
 # --- ISO-3166 alpha-2 -> (country name, ISO alpha-3, region) -----------------
 # alpha-3 is what Plotly choropleth maps expect. Region is a coarse continent
 # label for filters. Transcontinental countries are assigned to one region.
+# Mỗi bạn ánh xạ theo (country name, ISO-3, region)
 COUNTRIES = {
     "AE": ("United Arab Emirates", "ARE", "Asia"),
     "AR": ("Argentina", "ARG", "South America"),

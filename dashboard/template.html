@@ -1,111 +1,463 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Data &amp; IT Salary Explorer</title>
+<title>What really sets pay in data and IT? &middot; Data &amp; IT Salary Explorer</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--mut:#667085;--line:#d8dce3;--blue:#003f72;--acc:#d9621f;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1d2029;--ink:#e8eaf0;--mut:#9aa3b2;--line:#363b4a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{padding:12px 16px 4px}h1{font-size:17px;margin:0}header p{margin:2px 0 0;color:var(--mut);font-size:12px}
-.bar{display:flex;flex-wrap:wrap;gap:8px 12px;padding:8px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
-.bar label{display:flex;flex-direction:column;font-size:11px;color:var(--mut)}
-select,button{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
-button{cursor:pointer}.chk{flex-direction:row!important;align-items:center;gap:4px;align-self:flex-end;padding-bottom:5px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:10px 16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}.kpi b{display:block;font-size:20px}.kpi span{color:var(--mut);font-size:11px}
-.tabs{display:flex;gap:6px;padding:0 16px}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.panel{display:none;padding:10px 16px 20px}.panel.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:12px;overflow-x:auto}
-.card h2{font-size:13px;margin:0 0 2px}.card small{color:var(--mut)}
-svg text{fill:var(--ink);font-size:11px;pointer-events:none}svg .mut{fill:var(--mut)}svg .hit{cursor:pointer}svg .hit:hover{stroke:var(--acc);stroke-width:2}
-#tip{position:fixed;pointer-events:none;background:#111;color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;display:none;z-index:9;max-width:260px}
-.note{color:var(--mut);font-size:11px;padding:0 16px 16px}
-svg .dim{opacity:.2}.sub{transition:opacity .6s}.pins{display:flex;gap:10px;padding:0 16px 6px;flex-wrap:wrap}.pin{flex:1;min-width:230px;background:var(--card);border:2px dashed var(--acc);border-radius:8px;padding:6px 10px;font-size:12px}.pin b{font-size:16px;display:block}.pin button{font-size:11px;padding:1px 6px}.opt{display:flex;gap:18px;padding:6px 16px 0;flex-wrap:wrap}body.all .panel{display:block}
+:root{
+  --paper:#fbfaf7;--card:#fff;--ink:#14171f;--ink2:#3a404c;--mut:#6b7280;--rule:#e6e2d9;--rule2:#d3cec2;
+  --data:#23406b;--data2:#5f7ba3;--ctx:#c9ced6;--hi:#d9472b;--hisoft:#f7ddd5;--box:#dfe5ee;--boxsel:#a9bbd6;
+  --serif:Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+a{color:inherit}
+/* ---------- masthead ---------- */
+.mast{border-bottom:1px solid var(--rule);background:var(--paper)}
+.mast .wrap{padding-top:34px;padding-bottom:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--hi);font-weight:700}
+h1{font:400 46px/1.08 var(--serif);margin:10px 0 12px;letter-spacing:-.015em;color:var(--ink)}
+.dek{font:400 18px/1.5 var(--serif);color:var(--ink2);margin:0;max-width:620px}
+.mastnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mastnav a{text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--ink);color:var(--ink)}
+.mastnav a.pri{background:var(--ink);color:var(--paper)}
+.mastnav a:hover{border-color:var(--hi);color:var(--hi)}.mastnav a.pri:hover{background:var(--hi);color:#fff}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;border-left:1px solid var(--rule);padding-left:28px}
+.facts b{display:block;font:400 30px/1 var(--serif);color:var(--ink)}.facts span{font-size:12.5px;color:var(--mut)}
+/* ---------- story ---------- */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:4}
+.rail a{width:9px;height:9px;border-radius:50%;background:var(--rule2);display:block;transition:all .2s}
+.rail a.on{background:var(--hi);transform:scale(1.35)}
+.ch{border-bottom:1px solid var(--rule);padding:64px 0}
+.ch .wrap{display:grid;grid-template-columns:minmax(280px,.82fr) 1.5fr;gap:48px;align-items:center}
+.ch .num{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.ch .big{font:400 64px/1 var(--serif);color:var(--hi);margin:14px 0 6px;letter-spacing:-.02em}
+.ch .bigcap{font-size:13px;color:var(--mut);margin-bottom:18px}
+.ch h2{font:400 28px/1.2 var(--serif);margin:0 0 14px;letter-spacing:-.01em}
+.ch p{margin:0 0 12px;color:var(--ink2)}
+.ch .src{font-size:12px;color:var(--mut);margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+.ch figure{margin:0}
+.ch svg{width:100%;height:auto;display:block;overflow:visible}
+.ch svg text{font:12px var(--sans);fill:var(--ink2)}
+.ch svg .ann{font:italic 13px var(--serif);fill:var(--ink)}
+.ch svg .lab{font-weight:600;fill:var(--ink)}
+.ch svg .m{fill:var(--mut);font-size:11px}
+.anim{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.ch.in .anim{opacity:1;transform:none}
+.pop{opacity:0;transition:opacity .45s ease}.ch.in .pop{opacity:1}
+@media (prefers-reduced-motion:reduce){.anim,.pop{opacity:1!important;transform:none!important;transition:none!important}}
+/* ---------- explore ---------- */
+#explore{padding-top:56px}
+.xhead .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:18px}
+.xhead h2{font:400 34px/1.15 var(--serif);margin:8px 0 6px}
+.xhead p{margin:0;color:var(--ink2);max-width:640px}
+details.about{font-size:13px;color:var(--ink2);max-width:420px}
+details.about summary,details.how summary{cursor:pointer;color:var(--hi);font-weight:600;list-style:none}
+details.about summary::before,details.how summary::before{content:"+ "}
+details[open].about summary::before,details[open].how summary::before{content:"\2013  "}
+details.about p{margin:6px 0 0}
+.bar{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding-top:10px;padding-bottom:10px}
+.bar label.f{display:flex;flex-direction:column;gap:3px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+select{font:13px var(--sans);padding:6px 24px 6px 9px;border:1px solid var(--rule2);border-radius:4px;background:var(--card);color:var(--ink);max-width:190px}
+button{font:inherit;cursor:pointer}
+.btn{font-size:13px;padding:6px 12px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink)}
+.btn:hover{border-color:var(--hi);color:var(--hi)}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);padding-bottom:6px;cursor:pointer;user-select:none}
+.switch input{appearance:none;width:30px;height:17px;border-radius:9px;background:var(--rule2);position:relative;margin:0;cursor:pointer;transition:background .15s}
+.switch input::after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .15s}
+.switch input:checked{background:var(--hi)}.switch input:checked::after{left:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:24px;padding:8px 0 0;font-size:12.5px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 10px;border-radius:12px;background:var(--hisoft);color:var(--ink)}
+.chip button{border:0;background:none;color:var(--ink2);font-size:14px;line-height:1;padding:0 4px}.chip button:hover{color:var(--hi)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:22px 0 16px}
+.kpi{padding:14px 18px 14px 0}.kpi+.kpi{padding-left:18px;border-left:1px solid var(--rule)}
+.kpi b{display:block;font:400 30px/1.1 var(--serif);color:var(--ink)}
+.kpi span{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}.kpi span em{font-style:normal;color:var(--hi);font-weight:600}
+.pins{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pin{flex:1;min-width:240px;border:1px dashed var(--rule2);border-radius:6px;padding:10px 14px;font-size:13px;color:var(--ink2);background:var(--card)}
+.pin b{font:400 20px var(--serif);display:block;color:var(--ink)}.pin.filled{border-style:solid;border-color:var(--rule)}.pin.diff{border:1px solid var(--hi)}
+.pin button{font-size:12px;padding:2px 9px;border:1px solid var(--rule2);border-radius:999px;background:var(--card);color:var(--ink2);margin-left:4px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--rule);margin-bottom:22px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 14px 11px;color:var(--mut);font-size:14.5px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button span{font-size:11px;margin-right:6px;letter-spacing:.06em}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--hi);font-weight:600}.tabs button.on span{color:var(--hi)}
+.opts{display:flex;gap:16px;flex-wrap:wrap}
+.panel{display:none}.panel.on,body.all .panel{display:block}body.all .panel{margin-bottom:34px}
+.vh{margin:6px 0 18px}
+.vh .num{font-size:11px;letter-spacing:.16em;color:var(--hi);font-weight:700;text-transform:uppercase}
+.vh h2{font:400 26px/1.25 var(--serif);margin:6px 0 6px;max-width:920px}
+.vh p{margin:0;color:var(--ink2);max-width:860px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;margin-bottom:18px;overflow-x:auto}
+.card h3{font:600 14.5px var(--sans);margin:0}
+.card .sub{color:var(--mut);font-size:12.5px;margin:3px 0 0}
+details.how{font-size:13px;color:var(--ink2);margin-top:8px}details.how p{margin:6px 0 0;max-width:760px}
+.card svg{display:block;margin-top:12px}
+.card svg text{fill:var(--ink2);font:11.5px var(--sans);pointer-events:none}.card svg .mut{fill:var(--mut)}.card svg .lbl{fill:var(--ink);font-weight:500}
+svg .hit{cursor:pointer;outline:none}svg .hit:hover,svg .hit:focus{stroke:var(--hi);stroke-width:2}
+svg .dim{opacity:.16}.sub-cell{transition:opacity .6s}
+.note{color:var(--mut);font-size:12.5px;margin-top:6px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12.5px;color:var(--ink2);align-items:center}
+.strip span{padding:3px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:8px 11px;border-radius:4px;font-size:12.5px;display:none;z-index:9;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+footer{color:var(--mut);font-size:12.5px;padding:24px 0 40px;border-top:1px solid var(--rule);margin-top:10px}
+code{font-size:11.5px}
+@media (max-width:860px){.mast .wrap,.ch .wrap{grid-template-columns:1fr;gap:24px}.facts{border-left:0;padding-left:0}.rail{display:none}h1{font-size:34px}.ch .big{font-size:48px}.ch{padding:44px 0}}
+@media (max-width:640px){.wrap{padding:0 16px}.bar{position:static}.kpis{grid-template-columns:1fr 1fr}.kpi+.kpi{border-left:0;padding-left:0}.kpi b{font-size:22px}select{max-width:150px}.grid2{grid-template-columns:1fr}.vh h2{font-size:21px}}
 </style></head><body>
-<header><h1>Data &amp; IT Salary Explorer</h1><p>Self-reported salaries (USD), 2020-2025. Medians, not means. Groups with n &lt; 30 are shown faint (low n). Associations only - not predictions for individuals.</p></header>
-<div class="bar" id="bar"></div>
+
+<header class="mast"><div class="wrap">
+  <div><div class="kicker">IT135IU &middot; Data Science &amp; Data Visualization &middot; Data &amp; IT Salary Explorer</div>
+    <h1>What really sets pay in data and IT?</h1>
+    <p class="dek">Six findings from 52,437 self-reported salaries, 2020&ndash;2025 &ndash; and the data behind them to explore yourself. Medians, not means; associations, not promises.</p>
+    <nav class="mastnav"><a class="pri" href="#ch1">Read the story &darr;</a><a href="#explore">Explore the data</a></nav></div>
+  <div class="facts" id="facts"></div>
+</div></header>
+
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<main id="story">
+<article class="ch" id="ch1"><div class="wrap"><div>
+  <div class="num">01 &middot; The data</div><div class="big" id="b1"></div><div class="bigcap">of raw rows are exact copies of another row</div>
+  <h2>Half the dataset is repeats, so we flag them instead of deleting them</h2>
+  <p id="t1"></p><p>Repeats lean toward senior, US and 2024 profiles. They shift absolute pay by about 5% but barely change how groups compare, so every finding below is checked with and without them.</p>
+  <div class="src">Each dot = 1% of the 105,434 raw rows. Exact repeat = identical on all 11 fields.</div></div>
+  <figure><svg id="st1" viewBox="0 0 640 380" role="img" aria-label="Dot matrix: half of the rows are repeats"></svg></figure></div></article>
+
+<article class="ch" id="ch2"><div class="wrap"><div>
+  <div class="num">02 &middot; Role &amp; level</div><div class="big" id="b2"></div><div class="bigcap">median pay, Entry to Executive</div>
+  <h2>Each step up pays about the same, once role is held fixed</h2>
+  <p id="t2"></p><p id="t2b"></p><p>Levels overlap heavily: the middle half of Entry salaries ($60k–$124k) reaches well into the middle half of Mid ($86k–$172k).</p>
+  <div class="src">Each dot = one person (a random sample of 220 per level; fixed seed). Tick = median of all records in the level. Adjusted steps: log-salary model holding role, year, size, market, contract and remote fixed.</div></div>
+  <figure><svg id="st2" viewBox="0 0 640 400" role="img" aria-label="Beeswarm of salaries by experience level"></svg></figure></div></article>
+
+<article class="ch" id="ch3"><div class="wrap"><div>
+  <div class="num">03 &middot; Location</div><div class="big" id="b3"></div><div class="bigcap">US vs non-US employers, after adjustment</div>
+  <h2>Gaps to the US shrink once role and seniority are held fixed, but most stay large</h2>
+  <p id="t3"></p><p>Employer location is one of the three big factors, alongside experience level and role family; which ranks first depends on how duplicates and outliers are handled. The data cannot say why location matters: cost of living and productivity are not measured.</p>
+  <div class="src">Countries with at least 100 records. Both dots come from the same log-salary model: hollow = country only (unadjusted), filled = holding role, level, year, size and contract fixed.</div></div>
+  <figure><svg id="st3" viewBox="0 0 680 420" role="img" aria-label="Dumbbell chart of raw and adjusted gaps to the United States"></svg></figure></div></article>
+
+<article class="ch" id="ch4"><div class="wrap"><div>
+  <div class="num">04 &middot; Remote work</div><div class="big" id="b4"></div><div class="bigcap">remote vs on-site, executives</div>
+  <h2>Remote pays a little less, until the top, where it pays more</h2>
+  <p id="t4"></p><p>The pattern holds with duplicates, without outliers and for US employers only. Hybrid has just 306 records and is left out.</p>
+  <div class="src">Adjusted % difference vs on-site within each level, with 95% confidence interval.</div></div>
+  <figure><svg id="st4" viewBox="0 0 640 330" role="img" aria-label="Remote vs on-site gap by experience level"></svg></figure></div></article>
+
+<article class="ch" id="ch5"><div class="wrap"><div>
+  <div class="num">05 &middot; Over time</div><div class="big" id="b5"></div><div class="bigcap">raw jump in the median, 2021 to 2022</div>
+  <h2>That jump is a changing sample, not a pay rise</h2>
+  <p id="t5"></p><p>Holding the mix fixed, pay is nearly flat since 2023. Read years within a role family, never as one overall line.</p>
+  <div class="src">Squares: Senior share of each year's records. Dots: change vs 2023 from the same log-salary model &ndash; hollow year only (unadjusted), filled holding role, level and other factors fixed.</div></div>
+  <figure><svg id="st5" viewBox="0 0 640 430" role="img" aria-label="Senior share by year and raw versus adjusted change"></svg></figure></div></article>
+
+<article class="ch" id="ch6"><div class="wrap"><div>
+  <div class="num">06 &middot; A trap we avoided</div><div class="big" id="b6"></div><div class="bigcap">Management pay change 2023&rarr;2025, job title held fixed</div>
+  <h2>&ldquo;Managers got a 25% raise&rdquo; is a change of job titles</h2>
+  <p id="t6"></p><p>Keyword rules put every generic &ldquo;Manager&rdquo; and &ldquo;Product Manager&rdquo; into Management. Before quoting a striking number, check what the group is made of.</p>
+  <div class="src">Each square = 1% of the Management records of that year.</div></div>
+  <figure><svg id="st6" viewBox="0 0 640 360" role="img" aria-label="Title mix of the Management family in 2023 and 2025"></svg></figure></div></article>
+</main>
+
+<section id="explore">
+<div class="xhead"><div class="wrap"><div><div class="kicker">Explore</div><h2>Explore the data yourself</h2><p>Self-reported salaries (USD), 2020&ndash;2025. Medians, not means. Groups with n &lt; 30 are marked &ldquo;low n&rdquo; (hatched cells, grey dots), not hidden. Associations only &ndash; not predictions for individuals.</p></div>
+  <details class="about"><summary>About the data</summary>
+  <p>Kaggle <i>Data Science Salaries 2025</i>: 105,434 raw rows, of which 52,997 are exact repeats. Repeats are flagged, not deleted, and excluded by default (52,437 rows).</p>
+  <p>Cleaned by <code>src/data_cleaning.py</code>. Adjusted estimates come from <code>src/models.py</code>, the same model as the EDA notebook. Findings and limits: <code>docs/EDA_FINDINGS.md</code>.</p></details></div></div>
+<div class="bar"><div class="wrap" id="bar"></div><div class="wrap"><div class="chips" id="chips"></div></div></div>
+<div class="wrap">
 <div class="kpis" id="kpis"></div>
 <div class="pins" id="pins"></div>
-<div class="tabs" id="tabs"></div>
-<div class="opt"><label><input type="checkbox" id="all-t"> Show all views side by side (hover a role to highlight it everywhere)</label><label><input type="checkbox" id="split-t"> Split Over-time view by experience</label></div>
-<div class="panel on" id="p0"><div class="card"><h2>Median salary: role family &times; experience</h2><small>Click a cell to filter the whole dashboard.</small><svg id="heat"></svg></div>
-<div class="card"><h2>Salary distribution by role family</h2><small>Box = middle 50%, orange = median, whiskers = 1.5&times;IQR.</small><svg id="box"></svg></div></div>
-<div class="panel" id="p1"><div class="card"><h2>Median salary by company country</h2><small>Dot size = number of records; full colour = n &ge; 30; faint grey = fewer records (low n, shown not hidden). Click a dot to filter by that country.</small><svg id="dots"></svg></div></div>
-<div class="panel" id="p2"><div class="card"><h2>Median salary: role family &times; year</h2><small>Years differ in sample mix - compare within a role family. Click a cell to filter.</small><svg id="yheat"></svg></div></div>
-<div class="card" id="splitcard" style="display:none;margin:0 16px 12px"><h2>Over time, split by experience level</h2><small>Each cell splits into Entry, Mid / Senior, Executive. The pooled view stays in the Over time panel for side-by-side comparison. Click a sub-cell to filter.</small><div id="mix" class="note" style="padding:4px 0"></div><svg id="split"></svg></div>
-<div class="note">Source: Kaggle salary dataset, cleaned by <code>src/data_cleaning.py</code>. Default view excludes exact duplicate rows (see the checkbox). Findings and limits: <code>docs/EDA_FINDINGS.md</code>.</div>
-<div id="tip"></div>
+<div class="nav"><div class="tabs" id="tabs" role="tablist"></div>
+  <div class="opts"><label class="switch"><input type="checkbox" id="all-t"> Show all views</label><label class="switch"><input type="checkbox" id="split-t"> Split over time by experience</label></div></div>
+
+<section class="panel on" id="p0">
+  <div class="vh"><div class="num">01 &middot; Role &amp; level</div><h2 id="h0"></h2><p id="s0"></p></div>
+  <div class="card"><h3>Median salary: role family &times; experience</h3><p class="sub">Click a cell to filter the whole dashboard.</p><svg id="heat"></svg>
+    <details class="how"><summary>How to read</summary><p>Each cell is the median salary of one role family at one experience level; the small number is the sample size. Darker means higher pay. The colour scale rescales to the cells shown. Hatched cells have fewer than 30 records.</p></details></div>
+  <div class="card"><h3>Salary distribution by role family</h3><p class="sub">Box = middle 50%, dark line = median, whiskers = 1.5&times;IQR, dots = a sample of individual records. Dashed line = median of all roles in view.</p><svg id="box"></svg><div class="note" id="box-n"></div></div>
+</section>
+
+<section class="panel" id="p1">
+  <div class="vh"><div class="num">02 &middot; Location</div><h2 id="h1"></h2><p id="s1"></p></div>
+  <div class="card"><h3>Median salary by company country</h3><p class="sub">Raw medians. Dot area is proportional to the number of records. Countries with n &lt; 30 are listed separately below in faint grey (shown, not hidden). Click a dot to filter by that country.</p><svg id="dots"></svg>
+    <details class="how"><summary>How to read</summary><p>These are raw medians: a country's figure mixes its pay level with its mix of roles and seniority. The adjusted US vs non-US gap, holding those fixed, is in view 04 and in chapter 03 of the story. The dashed line is the median of all countries in view.</p></details></div>
+</section>
+
+<section class="panel" id="p2">
+  <div class="vh"><div class="num">03 &middot; Over time</div><h2 id="h2"></h2><p id="s2"></p></div>
+  <div class="card"><h3>Median salary: role family &times; year</h3><p class="sub">Years differ in sample mix &ndash; compare within a role family. Click a cell to filter.</p><svg id="yheat"></svg>
+    <div class="strip" id="seniorstrip"></div>
+    <details class="how"><summary>How to read</summary><p>Read along a row: each row is one role family over time. The overall yearly median is misleading because the sample changed (the Senior share jumped between 2021 and 2022, and Software / IT Engineering appears mainly from 2024). Turn on &ldquo;Split over time by experience&rdquo; to separate seniority levels.</p></details></div>
+  <div class="card" id="splitcard" style="display:none"><h3>Over time, split by experience level</h3><p class="sub">Each cell splits into Entry, Mid / Senior, Executive. Click a sub-cell to filter.</p><div id="mix" class="note"></div><svg id="split"></svg></div>
+</section>
+
+<section class="panel" id="p3">
+  <div class="vh"><div class="num">04 &middot; Remote &amp; company</div><h2 id="h3"></h2><p id="s3"></p></div>
+  <div class="grid2">
+  <div class="card"><h3>Median salary: remote arrangement &times; experience</h3><p class="sub">Raw medians. Click a cell to filter. Hybrid has only 306 records in total.</p><svg id="rheat"></svg></div>
+  <div class="card"><h3>Salary distribution by company size</h3><p class="sub">Box = middle 50%, dark line = median, dots = a sample of records. Small companies: 211 records in total.</p><svg id="sbox"></svg><div class="note" id="sbox-n"></div></div>
+  </div>
+  <div class="card"><h3>Adjusted associations (precomputed, all non-duplicate records)</h3><p class="sub">OLS on log salary holding experience, role family, year, company size, US/non-US employer and employment type fixed. Dot = % difference, whisker = 95% CI. These do <b>not</b> change with the filters and are associations, not causal effects.</p><svg id="adj"></svg>
+    <details class="how"><summary>How to read</summary><p>A dot at &minus;2.6% means: among records with the same experience level, role family, year, company size, employer market and contract type, remote salaries are about 2.6% lower than on-site ones. If the whisker crosses 0, the data cannot tell the direction. &ldquo;By experience level&rdquo; rows fit the same model separately inside each level.</p></details></div>
+</section>
+</div>
+</section>
+<footer><div class="wrap">Source: Kaggle salary dataset, cleaned by <code>src/data_cleaning.py</code>. Default view excludes exact duplicate rows (see the switch). Findings and limits: <code>docs/EDA_FINDINGS.md</code>. Keyboard: Tab to any cell, dot or box and press Enter to filter.</div></footer>
+<div id="tip" role="status"></div>
 <script>
 /*DATA*/
-const L=DATA.L,N=DATA.p.length,MIN=30,S={e:-1,r:-1,m:-1,s:-1,g:-1,c:-1,y:-1,dup:false};
+const L=DATA.L,N=DATA.p.length,MIN=30,S={e:-1,r:-1,m:-1,s:-1,g:-1,c:-1,y:-1,dup:false},ST=DATA.STORY;
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',tip=$('tip');
 const FILT=[['e','Experience','exp'],['r','Role family','role'],['m','Remote','remote'],['s','Company size','size'],['g','Region','region'],['y','Year','years']];
-$('bar').innerHTML=FILT.map(([k,t,l])=>`<label>${t}<select data-k="${k}"><option value="-1">All</option>${L[l].map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>`).join('')+
- `<label>Country<select data-k="c"><option value="-1">All</option>${L.country.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="dup">include duplicates</label><button id="reset" style="align-self:flex-end">Reset</button>`;
+const CSSV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// round half to even, the same rule pandas/Python use when printing, so the dashboard and the report agree
+const rnd=v=>{const f=Math.floor(v),d=v-f;return d>.5?f+1:d<.5?f:(f%2?f+1:f)};
+const usd=v=>'$'+rnd(v).toLocaleString('en-US'),k=v=>Math.round(v/1000)+'k',kd=v=>'$'+Math.round(v/1000)+'k';
+const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+const dm=v=>`${Math.abs(v).toFixed(1)}% ${v<0?'less':'more'}`;
+function el(t,a,p,tx){const e=document.createElementNS(NS,t);for(const n in a)e.setAttribute(n,a[n]);if(tx!=null)e.textContent=tx;p&&p.appendChild(e);return e}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const q=(a,p)=>{const x=(a.length-1)*p,f=Math.floor(x);return a[f]+(a[Math.min(f+1,a.length-1)]-a[f])*(x-f)};
+const sorted=a=>Float64Array.from(a).sort();
+
+/* =========================================================== STORY */
+const ADJ=Object.fromEntries(DATA.ADJ.map(a=>[a.label,a]));
+$('facts').innerHTML=[[ST.n_all.toLocaleString(),'raw salary records'],[ST.dup_share+'%','are exact repeats (flagged)'],[ST.n_nd.toLocaleString(),'records analysed'],['2020–2025','six years, 92 countries']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+const HI=()=>CSSV('--hi'),DT=()=>CSSV('--data'),CX=()=>CSSV('--ctx'),MU=()=>CSSV('--mut'),RU=()=>CSSV('--rule2'),INK=()=>CSSV('--ink');
+
+// 1 -- dot matrix of duplicates
+(function(){const svg=$('st1'),k=Math.round(ST.dup_share);$('b1').textContent=ST.dup_share+'%';
+  $('t1').textContent=`${(ST.n_all-ST.n_nd).toLocaleString()} of ${ST.n_all.toLocaleString()} rows repeat an earlier row exactly. With them the median is ${usd(ST.median_all)}; without them ${usd(ST.median_nd)}.`;
+  for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10,rep=i<k;const d=el('circle',{cx:40+c*30,cy:30+r*30,r:11,fill:rep?HI():DT(),class:'pop',style:`transition-delay:${i*12}ms`},svg)}
+  el('line',{x1:350,x2:380,y1:30,y2:30,stroke:RU()},svg);
+  el('text',{x:390,y:34,class:'lab'},svg,`${k} dots: exact repeats`);el('text',{x:390,y:52,class:'m'},svg,'flagged, excluded by default');
+  el('text',{x:390,y:250,class:'lab'},svg,`${100-k} dots: unique rows`);el('text',{x:390,y:268,class:'m'},svg,`${ST.n_nd.toLocaleString()} records used in the analysis`);
+  el('text',{x:390,y:316,class:'ann anim'},svg,`median ${kd(ST.median_all)} with repeats`);el('text',{x:390,y:336,class:'ann anim'},svg,`median ${kd(ST.median_nd)} without`);
+})();
+
+// 2 -- beeswarm by level
+(function(){const svg=$('st2'),R=rng(42),lv=ST.levels,X0=96,X1=610,MAX=400000,sx=v=>X0+Math.min(v,MAX)/MAX*(X1-X0),rows=lv.length,rowH=88,r=2.4;
+  $('b2').textContent=`${kd(lv[0].median)} → ${kd(lv[3].median)}`;
+  const steps=lv.slice(1).map((l,i)=>Math.round((l.median/lv[i].median-1)*100));
+  const adj=ST.adj_steps,hs=lv.slice(1).map(l=>Math.round(l.analyst_share));$('t2').textContent=`The median rises from ${usd(lv[0].median)} at Entry to ${usd(lv[3].median)} at Executive. Raw steps look like shrinking returns: +${steps[0]}%, +${steps[1]}%, +${steps[2]}%.`;
+  $('t2b').textContent=`But ${Math.round(lv[0].analyst_share)}% of Entry records are Data Analysts, against ${Math.min(...hs)}–${Math.max(...hs)}% at higher levels. Holding role, year, size and market fixed, each step adds about the same: +${adj[0].toFixed(1)}%, +${adj[1].toFixed(1)}%, +${adj[2].toFixed(1)}%.`;
+  for(let t=0;t<=MAX;t+=100000){el('line',{x1:sx(t),x2:sx(t),y1:12,y2:rows*rowH+8,stroke:CSSV('--rule')},svg);el('text',{x:sx(t),y:rows*rowH+26,'text-anchor':'middle',class:'m'},svg,t?('$'+t/1000+'k'+(t===MAX?'+':'')):'$0')}
+  lv.forEach((l,li)=>{const idx=[];for(let i=0;i<N;i++)if(!DATA.d[i]&&DATA.e[i]===li)idx.push(i);
+    for(let i=idx.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+    const pts=idx.slice(0,220).map(i=>({x:sx(DATA.p[i])})).sort((a,b)=>a.x-b.x),placed=[],cy=40+li*rowH;
+    pts.forEach(p=>{for(let s=0;s<60;s++){const off=(s%2?1:-1)*Math.ceil(s/2)*r*2.05;const ok=placed.every(o=>Math.abs(o.x-p.x)>=r*2.05||Math.abs(o.y-off)>=r*2.05);if(ok){p.y=off;break}}if(p.y==null)p.y=0;placed.push(p)});
+    el('text',{x:X0-14,y:cy+4,'text-anchor':'end',class:'lab'},svg,l.label);
+    pts.forEach((p,i)=>el('circle',{cx:p.x,cy:cy+Math.max(-34,Math.min(34,p.y)),r,fill:DT(),'fill-opacity':.5,class:'pop',style:`transition-delay:${li*180+i*2}ms`},svg));
+    const mx=sx(l.median);el('line',{x1:mx,x2:mx,y1:cy-30,y2:cy+30,stroke:HI(),'stroke-width':3,class:'anim'},svg);
+    el('text',{x:mx+6,y:cy-24,class:'lab anim',style:`fill:${HI()};paint-order:stroke;stroke:${CSSV('--paper')};stroke-width:4px`},svg,kd(l.median));
+    if(li>0)el('text',{x:X1,y:cy-rowH/2+4,'text-anchor':'end',class:'ann anim'},svg,`+${steps[li-1]}% raw · +${Math.round(ST.adj_steps[li-1])}% adjusted`)});
+})();
+
+// 3 -- dumbbell raw vs adjusted gap to US
+(function(){const svg=$('st3'),C=ST.countries.slice().sort((a,b)=>a.adj-b.adj),X0=130,X1=560,lo=-80,hi=0,sx=v=>X0+(v-lo)/(hi-lo)*(X1-X0),rowH=36;
+  $('b3').textContent='+'+ST.us_adj.toFixed(1)+'%';const uk=C.find(c=>c.c==='United Kingdom'),au=C.find(c=>c.c==='Australia');
+  $('t3').textContent=`Unadjusted, UK employers pay ${Math.abs(uk.raw).toFixed(0)}% less than US ones; holding role and seniority fixed, ${Math.abs(uk.adj).toFixed(0)}% less. Australia moves most, from ${Math.abs(au.raw).toFixed(0)}% to ${Math.abs(au.adj).toFixed(0)}% below.`;
+  for(let t=lo;t<=hi;t+=20){el('line',{x1:sx(t),x2:sx(t),y1:8,y2:C.length*rowH+14,stroke:t===0?INK():CSSV('--rule'),'stroke-dasharray':t===0?'':'2 3'},svg);el('text',{x:sx(t),y:C.length*rowH+32,'text-anchor':'middle',class:'m'},svg,t===0?'US level':t+'%')}
+  C.forEach((c,i)=>{const y=24+i*rowH;el('text',{x:X0-14,y:y+4,'text-anchor':'end',class:'lab'},svg,c.c);
+    el('line',{x1:sx(c.raw),x2:sx(c.adj),y1:y,y2:y,stroke:CX(),'stroke-width':3,class:'anim',style:`transition-delay:${i*60}ms`},svg);
+    el('circle',{cx:sx(c.raw),cy:y,r:6,fill:'#fff',stroke:MU(),'stroke-width':1.6,class:'pop',style:`transition-delay:${i*60}ms`},svg);
+    el('circle',{cx:sx(c.adj),cy:y,r:7,fill:c.c==='United Kingdom'||c.c==='Australia'?HI():DT(),class:'pop',style:`transition-delay:${200+i*60}ms`},svg);
+    el('text',{x:X1+18,y:y+4,class:'m'},svg,`${pct(c.raw)} → ${pct(c.adj)}`)});
+  el('text',{x:sx(-80),y:4,class:'m'},svg,'○ unadjusted     ● adjusted');
+})();
+
+// 4 -- remote by level, diverging
+(function(){const svg=$('st4'),lv=['Entry','Mid','Senior','Executive'].map(l=>({l,a:ADJ['Remote vs On-site: '+l]})),all=ADJ['Remote vs On-site'],X0=110,X1=590,lo=-16,hi=20,sx=v=>X0+(v-lo)/(hi-lo)*(X1-X0),rowH=52;
+  $('b4').textContent=pct(lv[3].a.pct);
+  $('t4').textContent=`Overall, remote salaries are ${Math.abs(all.pct).toFixed(1)}% below comparable on-site ones. The gap is ${Math.abs(lv[0].a.pct).toFixed(0)}% at Entry, shrinks with every level, and flips to +${lv[3].a.pct.toFixed(1)}% for executives (95% CI ${pct(lv[3].a.lo)} to ${pct(lv[3].a.hi)}).`;
+  el('rect',{x:sx(0),y:6,width:X1-sx(0),height:4*rowH+10,fill:CSSV('--hisoft'),opacity:.45},svg);
+  for(let t=-15;t<=hi;t+=5){el('line',{x1:sx(t),x2:sx(t),y1:6,y2:4*rowH+16,stroke:t===0?INK():CSSV('--rule')},svg);el('text',{x:sx(t),y:4*rowH+34,'text-anchor':'middle',class:'m'},svg,(t>0?'+':'')+t+'%')}
+  el('text',{x:sx(0)-8,y:4*rowH+52,'text-anchor':'end',class:'m'},svg,'← remote earns less');el('text',{x:sx(0)+8,y:4*rowH+52,class:'m'},svg,'remote earns more →');
+  lv.forEach((r,i)=>{const y=32+i*rowH,pos=r.a.pct>0,c=pos?HI():DT();el('text',{x:X0-14,y:y+4,'text-anchor':'end',class:'lab'},svg,r.l);
+    el('line',{x1:sx(r.a.lo),x2:sx(r.a.hi),y1:y,y2:y,stroke:c,'stroke-width':2,'stroke-opacity':.55,class:'anim',style:`transition-delay:${i*120}ms`},svg);
+    el('line',{x1:sx(0),x2:sx(r.a.pct),y1:y,y2:y,stroke:c,'stroke-width':1,'stroke-dasharray':'2 3',class:'anim'},svg);
+    el('circle',{cx:sx(r.a.pct),cy:y,r:9,fill:c,class:'pop',style:`transition-delay:${i*120}ms`},svg);
+    el('text',{x:sx(r.a.pct)+(pos?16:-16),y:y-12,'text-anchor':pos?'start':'end',class:'lab anim',style:`fill:${c}`},svg,pct(r.a.pct))});
+  const ax=sx(lv[3].a.pct);el('text',{x:ax+20,y:32+3*rowH+26,class:'ann anim'},svg,'robust in all four data views')
+})();
+
+// 5 -- senior share squares + raw vs adjusted dumbbell by year
+(function(){const svg=$('st5'),Y=ST.years,W=640,cw=(W-60)/Y.length,X0=50,sq=7.2,g=1.6;
+  const y21=Y.find(y=>y.y===2021),y22=Y.find(y=>y.y===2022);const jump=Math.round((y22.median/y21.median-1)*100);
+  $('b5').textContent='+'+jump+'%';
+  $('t5').textContent=`The median went from ${usd(y21.median)} in 2021 to ${usd(y22.median)} in 2022, but the share of Senior records rose from ${Math.round(y21.senior)}% to ${Math.round(y22.senior)}% at the same time. Adjusted, 2022 is ${pct(y22.adj)} and 2025 ${pct(Y[Y.length-1].adj)} versus 2023.`;
+  Y.forEach((y,j)=>{const cx=X0+j*cw,k=Math.round(y.senior);
+    for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;el('rect',{x:cx+c*(sq+g),y:8+r*(sq+g),width:sq,height:sq,fill:i<k?DT():CSSV('--rule'),class:'pop',style:`transition-delay:${j*80+i*3}ms`},svg)}
+    el('text',{x:cx+5*(sq+g)-g/2,y:8+10*(sq+g)+16,'text-anchor':'middle',class:'lab'},svg,y.y);
+    el('text',{x:cx+5*(sq+g)-g/2,y:8+10*(sq+g)+31,'text-anchor':'middle',class:'m'},svg,Math.round(y.senior)+'% Senior')});
+  const top=150,lo=-50,hi=10,sy=v=>top+20+(hi-v)/(hi-lo)*230,cxs=j=>X0+j*cw+5*(sq+g)-g/2;
+  for(let t=lo;t<=hi;t+=10){el('line',{x1:30,x2:W-4,y1:sy(t),y2:sy(t),stroke:t===0?INK():CSSV('--rule'),'stroke-dasharray':t===0?'':'2 3'},svg);el('text',{x:26,y:sy(t)+4,'text-anchor':'end',class:'m'},svg,(t>0?'+':'')+t+'%')}
+  el('text',{x:34,y:sy(0)-6,class:'m'},svg,'2023 level');
+  Y.forEach((y,j)=>{const x=cxs(j);if(y.y===2023){el('circle',{cx:x,cy:sy(0),r:6,fill:INK()},svg);return}
+    el('line',{x1:x,x2:x,y1:sy(y.raw),y2:sy(y.adj),stroke:CX(),'stroke-width':3,class:'anim'},svg);
+    el('circle',{cx:x,cy:sy(y.raw),r:6,fill:'#fff',stroke:MU(),'stroke-width':1.6,class:'pop',style:`transition-delay:${j*90}ms`},svg);
+    el('circle',{cx:x,cy:sy(y.adj),r:7,fill:HI(),class:'pop',style:`transition-delay:${200+j*90}ms`},svg);
+    el('text',{x:x+10,y:sy(y.adj)+4,class:'m anim'},svg,pct(y.adj))});
+  el('text',{x:cxs(1)+16,y:sy(-30),class:'ann anim'},svg,'← unadjusted: few, mostly junior records');
+  el('text',{x:X0,y:top+12,class:'m'},svg,'○ unadjusted vs 2023     ● adjusted vs 2023')
+})();
+
+// 6 -- management waffles
+(function(){const svg=$('st6'),M=ST.mgmt,COL={'Manager':HI(),'Product Manager':'#e8a33d','Data Manager':DT(),'Head of Data':'#5b8c85','Data Analytics Manager':'#8e6c8a','Data Lead':'#9aa5b1','Engineering Manager':'#c77d5a'};
+  $('b6').textContent=pct(M.fixed);
+  $('t6').textContent=`Adjusted, Management pay rose ${pct(M.adj)} from 2023 to 2025. But in 2023 the group was mostly “Data Manager”; by 2025 it is mostly the generic “Manager” and “Product Manager”. Holding job title fixed, the change is ${pct(M.fixed)} (95% CI ${pct(M.fixed_lo)} to ${pct(M.fixed_hi)}).`;
+  const legend=new Set();['2023','2025'].forEach((yr,b)=>{const mix=M.mix[yr],X=20+b*320,sq=17,g=3,cells=[];
+    mix.titles.forEach(([t,s])=>{for(let i=0;i<Math.round(s);i++)cells.push(t);legend.add(t)});while(cells.length<100)cells.push('Other titles');
+    el('text',{x:X,y:14,class:'lab'},svg,`${yr} · ${mix.n.toLocaleString()} records`);
+    cells.slice(0,100).forEach((t,i)=>{const c=Math.floor(i/10),r=i%10;el('rect',{x:X+c*(sq+g),y:26+r*(sq+g),width:sq,height:sq,rx:2,fill:COL[t]||CSSV('--rule'),class:'pop',style:`transition-delay:${b*300+i*4}ms`},svg)})});
+  [...legend].forEach((t,i)=>{const x=20+(i%3)*210,y=242+Math.floor(i/3)*22;el('rect',{x,y:y-10,width:12,height:12,rx:2,fill:COL[t]},svg);el('text',{x:x+18,y,class:t==='Manager'?'lab':''},svg,t)});
+  el('rect',{x:20+(legend.size%3)*210,y:242+Math.floor(legend.size/3)*22-10,width:12,height:12,rx:2,fill:CSSV('--rule')},svg);el('text',{x:38+(legend.size%3)*210,y:242+Math.floor(legend.size/3)*22,class:'m'},svg,'Other titles');
+})();
+
+// scroll reveal + progress rail
+const chs=[...document.querySelectorAll('.ch')];$('rail').innerHTML=chs.map(c=>`<a href="#${c.id}" aria-label="Chapter ${c.id.slice(2)}"></a>`).join('');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const i=chs.indexOf(e.target);document.querySelectorAll('#rail a').forEach((a,j)=>a.classList.toggle('on',i===j))}}),{threshold:.25}):null;
+chs.forEach(c=>io?io.observe(c):c.classList.add('in'));
+
+/* =========================================================== EXPLORE */
+$('bar').innerHTML=FILT.map(([k,t,l])=>`<label class="f">${t}<select data-k="${k}" aria-label="${t}"><option value="-1">All</option>${L[l].map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label>`).join('')+
+ `<label class="f">Country<select data-k="c" aria-label="Country"><option value="-1">All</option>${L.country.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></label><label class="switch"><input type="checkbox" id="dup">Include duplicates</label><button class="btn" id="reset">Reset</button>`;
 $('bar').onchange=e=>{const t=e.target;if(t.id==='dup')S.dup=t.checked;else S[t.dataset.k]=+t.value;draw()};
 $('reset').onclick=()=>{Object.keys(S).forEach(k=>S[k]=k==='dup'?false:-1);$('dup').checked=false;syncSel();draw()};
 function syncSel(){document.querySelectorAll('select[data-k]').forEach(s=>s.value=S[s.dataset.k])}
-const T=['Overview','Countries','Over time'];$('tabs').innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}" data-i="${i}">${t}</button>`).join('');
-$('tabs').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',j==i));document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',j==i));draw()};
+const T=['Overview','Countries','Over time','Remote & company'];
+$('tabs').innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}" data-i="${i}" role="tab" aria-selected="${!i}"><span>0${i+1}</span>${t}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;document.querySelectorAll('.tabs button').forEach((x,j)=>{x.classList.toggle('on',j==i);x.setAttribute('aria-selected',j==i)});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p'+i));draw()};
 const D2={e:DATA.e,r:DATA.r,m:DATA.m,s:DATA.s,g:DATA.g,c:DATA.c,y:DATA.y};
+const LAB={e:L.exp,r:L.role,m:L.remote,s:L.size,g:L.region,c:L.country,y:L.years};
 function rows(skip=[]){const o=[];for(let i=0;i<N;i++){if(!S.dup&&DATA.d[i])continue;let ok=true;for(const k in D2){if(S[k]>=0&&!skip.includes(k)&&D2[k][i]!==S[k]){ok=false;break}}if(ok)o.push(i)}return o}
-const q=(a,p)=>{const x=(a.length-1)*p,f=Math.floor(x);return a[f]+(a[Math.min(f+1,a.length-1)]-a[f])*(x-f)};
-const sorted=a=>Float64Array.from(a).sort();
-const usd=v=>'$'+Math.round(v).toLocaleString('en-US'),k=v=>Math.round(v/1000)+'k';
-function el(t,a,p,tx){const e=document.createElementNS(NS,t);for(const n in a)e.setAttribute(n,a[n]);if(tx!=null)e.textContent=tx;p&&p.appendChild(e);return e}
-function tipOn(e,h){e.addEventListener('mousemove',v=>{tip.style.display='block';tip.innerHTML=h;tip.style.left=Math.min(v.clientX+12,innerWidth-270)+'px';tip.style.top=v.clientY+12+'px'});e.addEventListener('mouseleave',()=>tip.style.display='none')}
+const avail=svg=>{const w=svg.parentElement.clientWidth;return w>0?w-42:900};
+function place(x,y){tip.style.display='block';tip.style.left=Math.min(x+14,innerWidth-290)+'px';tip.style.top=Math.min(y+14,innerHeight-110)+'px'}
+function tipOn(e,h,label,act){
+  e.addEventListener('mousemove',v=>{tip.innerHTML=h;place(v.clientX,v.clientY)});e.addEventListener('mouseleave',()=>tip.style.display='none');
+  if(act){e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-label',label);
+    e.addEventListener('focus',()=>{tip.innerHTML=h;const r=e.getBoundingClientRect();place(r.right,r.top)});e.addEventListener('blur',()=>tip.style.display='none');
+    e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();act()}});e.onclick=act}}
 function group(idx,key){const g={};for(const i of idx){const kk=key(i);(g[kk]=g[kk]||[]).push(DATA.p[i])}return g}
-function color(v,lo,hi){const t=Math.max(0,Math.min(1,(v-lo)/(hi-lo||1)));const a=[238,243,250],b=[0,63,114];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`}
+function groupIdx(idx,key){const g={};for(const i of idx){const kk=key(i);(g[kk]=g[kk]||[]).push(i)}return g}
+function medianOf(idx){return idx.length?q(sorted(idx.map(i=>DATA.p[i])),.5):NaN}
+const LO=[243,241,234],HIc=[35,64,107];
+function color(v,lo,hi){const t=Math.max(0,Math.min(1,(v-lo)/(hi-lo||1)));return `rgb(${LO.map((x,i)=>Math.round(x+(HIc[i]-x)*t))})`}
+const onDark=(v,lo,hi)=>(v-lo)/(hi-lo||1)>.5;
+function hatch(svg){const d=el('defs',{},svg),p=el('pattern',{id:'h'+svg.id,width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);el('rect',{width:6,height:6,fill:'#f4f2ec'},p);el('line',{x1:0,y1:0,x2:0,y2:6,stroke:'#d3cec2','stroke-width':2},p);return `url(#h${svg.id})`}
 function heat(id,rowK,colK,rl,cl,skip,pick){
-  const svg=$(id);svg.innerHTML='';const idx=rows(skip),g=group(idx,i=>D2[rowK][i]+'|'+D2[colK][i]);
-  const W=Math.max(520,cl.length*95+190),H=rl.length*50+50;svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const svg=$(id);svg.innerHTML='';const H_=hatch(svg),idx=rows(skip),g=group(idx,i=>D2[rowK][i]+'|'+D2[colK][i]);
+  const X0=Math.max(70,Math.max(...rl.map(r=>r.length))*6.6+16),CW=Math.max(62,Math.min(96,(Math.min(avail(svg),960)-X0-100)/cl.length));
+  const W=X0+cl.length*CW+100,H=Math.max(rl.length*50+40,190);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('role','img');
   const med={},low={};let lo=1e9,hi=0;for(const x in g){if(g[x].length>=MIN){const m=q(sorted(g[x]),.5);med[x]=m;lo=Math.min(lo,m);hi=Math.max(hi,m)}else low[x]=q(sorted(g[x]),.5)}
-  cl.forEach((c,j)=>el('text',{x:180+j*95+47,y:16,'text-anchor':'middle'},svg,c));
-  rl.forEach((r,i)=>{el('text',{x:172,y:50+i*50+4,'text-anchor':'end'},svg,r);
+  cl.forEach((c,j)=>el('text',{x:X0+j*CW+(CW-4)/2,y:16,'text-anchor':'middle',class:'mut'},svg,c));
+  rl.forEach((r,i)=>{el('text',{x:X0-10,y:50+i*50+4,'text-anchor':'end',class:'lbl'},svg,r);
     cl.forEach((c,j)=>{const key=i+'|'+j,n=(g[key]||[]).length,sel=(S[rowK]===i||S[rowK]<0)&&(S[colK]===j||S[colK]<0)&&(S[rowK]>=0||S[colK]>=0);
-      const rect=el('rect',{x:180+j*95,y:26+i*50,width:92,height:46,rx:4,class:'hit','data-r':i,fill:med[key]?color(med[key],lo,hi):'rgba(128,128,128,.15)',stroke:sel?'#d9621f':'none','stroke-width':2},svg);
-      const cx=180+j*95+46;if(med[key]){el('text',{x:cx,y:26+i*50+22,'text-anchor':'middle',style:`fill:${(med[key]-lo)/(hi-lo||1)>.5?'#fff':'#1f2430'}`},svg,k(med[key]));el('text',{x:cx,y:26+i*50+36,'text-anchor':'middle',style:`fill:${(med[key]-lo)/(hi-lo||1)>.5?'#dbe6f1':'#667085'};font-size:9px`},svg,'n='+n.toLocaleString())}
-      else{el('text',{x:cx,y:26+i*50+22,'text-anchor':'middle',style:'fill:#667085;opacity:.6'},svg,low[key]!=null?'~'+k(low[key]):'-');if(n)el('text',{x:cx,y:26+i*50+36,'text-anchor':'middle',style:'fill:#667085;opacity:.6;font-size:9px'},svg,'n='+n+' (low)')}
-      tipOn(rect,`<b>${r} / ${c}</b><br>${med[key]?'Median '+usd(med[key]):(n?'Low n, shown faint: ~'+usd(low[key]):'No records')}<br>n = ${n.toLocaleString()}`);
-      rect.onclick=()=>{pick(i,j);syncSel();draw()}})})}
-function box(){const svg=$('box');svg.innerHTML='';const g=group(rows(['r']),i=>DATA.r[i]);
-  const L2=Object.keys(g).filter(x=>g[x].length>=MIN).map(x=>{const a=sorted(g[x]),q1=q(a,.25),q3=q(a,.75),i=q3-q1;return{r:+x,n:a.length,q1,m:q(a,.5),q3,lo:a.find(v=>v>=q1-1.5*i),hi:[...a].reverse().find(v=>v<=q3+1.5*i)}}).sort((a,b)=>b.m-a.m);
-  const W=720,H=L2.length*34+50,X0=190,mx=Math.max(...L2.map(d=>d.hi),1),sx=v=>X0+v/mx*(W-X0-20);svg.setAttribute('width',W);svg.setAttribute('height',H);
-  for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:10,y2:H-26,stroke:'var(--line)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
-  L2.forEach((d,i)=>{const y=20+i*34;el('text',{x:X0-8,y:y+14,'text-anchor':'end'},svg,L.role[d.r]);el('line',{x1:sx(d.lo),x2:sx(d.hi),y1:y+10,y2:y+10,stroke:'#8a93a3'},svg);
-    const b=el('rect',{x:sx(d.q1),y:y,width:Math.max(2,sx(d.q3)-sx(d.q1)),height:20,fill:S.r===d.r?'#6f9fc6':'#cfe0ef',stroke:'#8a93a3',class:'hit','data-r':d.r},svg);el('line',{x1:sx(d.m),x2:sx(d.m),y1:y,y2:y+20,stroke:'#d9621f','stroke-width':3},svg);
-    tipOn(b,`<b>${L.role[d.r]}</b><br>Median ${usd(d.m)}<br>IQR ${usd(d.q1)} - ${usd(d.q3)}<br>n = ${d.n.toLocaleString()}`);b.onclick=()=>{S.r=S.r===d.r?-1:d.r;syncSel();draw()}})}
-function dots(){const svg=$('dots');svg.innerHTML='';const g=group(rows(['c','g']),i=>DATA.c[i]);
-  const L2a=Object.keys(g).map(x=>({c:+x,n:g[x].length,m:q(sorted(g[x]),.5)}));const L2=L2a.filter(d=>d.n>=MIN).concat(L2a.filter(d=>d.n<MIN).sort((a,b)=>b.n-a.n).slice(0,25)).sort((a,b)=>b.m-a.m);
-  const W=720,H=L2.length*22+50,X0=190,mx=Math.max(...L2.map(d=>d.m),1)*1.08,sx=v=>X0+v/mx*(W-X0-30);svg.setAttribute('width',W);svg.setAttribute('height',H);
-  for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:6,y2:H-26,stroke:'var(--line)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
-  L2.forEach((d,i)=>{const y=20+i*22;el('text',{x:X0-8,y:y+4,'text-anchor':'end'},svg,L.country[d.c]+(d.n<MIN?` (n=${d.n})`:''));
-    const lw=d.n<MIN,c=el('circle',{cx:sx(d.m),cy:y,r:lw?3:Math.min(11,2+Math.sqrt(d.n)/5),fill:S.c===d.c?'#d9621f':(lw?'#8a93a3':'#003f72'),'fill-opacity':lw?.45:.8,class:'hit'},svg);
-    tipOn(c,`<b>${L.country[d.c]}</b><br>Median ${usd(d.m)}<br>n = ${d.n.toLocaleString()}${lw?'<br><i>low n - treat with caution</i>':''}`);c.onclick=()=>{S.c=S.c===d.c?-1:d.c;syncSel();draw()}})}
+      const rect=el('rect',{x:X0+j*CW,y:26+i*50,width:CW-4,height:46,rx:2,class:'hit',fill:med[key]?color(med[key],lo,hi):H_,stroke:sel?'var(--hi)':'none','stroke-width':2.5},svg);
+      if(rowK==='r')rect.setAttribute('data-r',i);
+      const cx=X0+j*CW+(CW-4)/2;
+      if(med[key]){const d=onDark(med[key],lo,hi);el('text',{x:cx,y:26+i*50+22,'text-anchor':'middle',style:`fill:${d?'#fff':'#14171f'};font-weight:600;font-size:12.5px`},svg,k(med[key]));el('text',{x:cx,y:26+i*50+36,'text-anchor':'middle',style:`fill:${d?'#fff':'#14171f'};opacity:.55;font-size:9px`},svg,'n='+n.toLocaleString())}
+      else if(n)el('text',{x:cx,y:26+i*50+28,'text-anchor':'middle',class:'mut',style:'font-size:10px'},svg,'low n');
+      const h=`<b>${r} / ${c}</b><br>${med[key]?'Median '+usd(med[key]):(n?'Low n (under 30): ~'+usd(low[key]):'No records')}<br>n = ${n.toLocaleString()}`;
+      tipOn(rect,h,`${r}, ${c}: ${med[key]?'median '+usd(med[key]):'too few records'}, n ${n}`,()=>{pick(i,j);syncSel();draw()})})});legend(svg,X0+cl.length*CW+18,26,lo,hi)}
+function legend(svg,x,y,lo,hi){if(!(hi>0))return;const id='lg'+svg.id,d=el('defs',{},svg),gr=el('linearGradient',{id,x1:0,y1:1,x2:0,y2:0},d);
+  el('stop',{offset:0,'stop-color':color(lo,lo,hi)},gr);el('stop',{offset:1,'stop-color':color(hi,lo,hi)},gr);
+  el('rect',{x,y,width:10,height:120,rx:2,fill:`url(#${id})`},svg);el('text',{x:x+15,y:y+9},svg,k(hi));el('text',{x:x+15,y:y+120},svg,k(lo));
+  ['median','(scale fits','cells shown)'].forEach((t,i)=>el('text',{x:x+15,y:y+140+i*11,class:'mut',style:'font-size:9.5px'},svg,t))}
+function boxBy(id,key,lab,sel,pickK,sortMed){const svg=$(id);svg.innerHTML='';const idx=rows([pickK]),gi=groupIdx(idx,i=>DATA[key][i]),R=rng(7);
+  const all=Object.keys(gi),low=all.filter(x=>gi[x].length<MIN);
+  let L2=all.filter(x=>gi[x].length>=MIN).map(x=>{const a=sorted(gi[x].map(i=>DATA.p[i])),q1=q(a,.25),q3=q(a,.75),i=q3-q1;return{r:+x,n:a.length,q1,m:q(a,.5),q3,lo:a.find(v=>v>=q1-1.5*i),hi:[...a].reverse().find(v=>v<=q3+1.5*i),ix:gi[x]}});
+  L2=sortMed?L2.sort((a,b)=>b.m-a.m):L2.sort((a,b)=>a.r-b.r);
+  const X0=Math.max(70,Math.max(...lab.map(r=>r.length))*6.6+16),W=Math.max(380,Math.min(860,avail(svg))),RH=44,H=Math.max(L2.length*RH+40,60),mx=Math.max(...L2.map(d=>d.hi),1),sx=v=>X0+Math.min(v,mx)/mx*(W-X0-24);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const nt=$(id+'-n');
+  const msg=(L2.length?'':`No group has n ≥ ${MIN} under the current filters. `)+(low.length?`Not drawn (n < ${MIN}): `+low.map(x=>`${lab[x]} (n=${gi[x].length})`).join(', ')+'.':'');
+  if(nt)nt.textContent=msg;
+  if(!L2.length)return;
+  for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:6,y2:H-24,stroke:'var(--rule)'},svg);el('text',{x:sx(t),y:H-8,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
+  const ref=medianOf(idx);if(ref>0)el('line',{x1:sx(ref),x2:sx(ref),y1:6,y2:H-24,stroke:'var(--ink2)','stroke-dasharray':'3 3'},svg);
+  L2.forEach((d,i)=>{const y=12+i*RH;el('text',{x:X0-10,y:y+12,'text-anchor':'end',class:'lbl'},svg,lab[d.r]);
+    const sample=d.ix.length>90?Array.from({length:90},()=>d.ix[Math.floor(R()*d.ix.length)]):d.ix;
+    sample.forEach(j=>el('circle',{cx:sx(DATA.p[j]),cy:y+25+R()*12,r:1.6,fill:'var(--data2)','fill-opacity':.45},svg));
+    el('line',{x1:sx(d.lo),x2:sx(d.hi),y1:y+8,y2:y+8,stroke:'var(--mut)'},svg);
+    const b=el('rect',Object.assign({x:sx(d.q1),y:y,width:Math.max(2,sx(d.q3)-sx(d.q1)),height:16,rx:2,fill:S[sel]===d.r?'var(--boxsel)':'var(--box)',class:'hit'},key==='r'?{'data-r':d.r}:{}),svg);
+    el('line',{x1:sx(d.m),x2:sx(d.m),y1:y-2,y2:y+18,stroke:'var(--ink)','stroke-width':3},svg);
+    const h=`<b>${lab[d.r]}</b><br>Median ${usd(d.m)}<br>IQR ${usd(d.q1)} - ${usd(d.q3)}<br>n = ${d.n.toLocaleString()}`;
+    tipOn(b,h,`${lab[d.r]}: median ${usd(d.m)}, n ${d.n}`,()=>{S[sel]=S[sel]===d.r?-1:d.r;syncSel();draw()})})}
+function box(){boxBy('box','r',L.role,'r','r',true)}
+function adj(){const svg=$('adj');if(svg.childNodes.length)return;const A=DATA.ADJ,W=780,X0=250,rowH=24;
+  let y=14,last=null;const pos=[];A.forEach(a=>{if(a.g!==last){y+=last===null?0:12;pos.push({h:a.g,y});y+=18;last=a.g}pos.push({a,y});y+=rowH});
+  const H=y+30,lo=Math.min(0,...A.map(a=>a.lo)),hi=Math.max(0,...A.map(a=>a.hi)),pad=(hi-lo)*.05,x0=lo-pad,x1=hi+pad,sx=v=>X0+(v-x0)/(x1-x0)*(W-X0-60);
+  svg.setAttribute('width',W);svg.setAttribute('height',H);
+  for(let t=Math.ceil(x0/20)*20;t<=x1;t+=20){el('line',{x1:sx(t),x2:sx(t),y1:8,y2:H-26,stroke:t===0?'var(--ink)':'var(--rule)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,(t>0?'+':'')+t+'%')}
+  pos.forEach(p=>{if(p.h){el('text',{x:8,y:p.y+4,class:'mut',style:'font-weight:700;letter-spacing:.08em;font-size:10.5px'},svg,p.h.toUpperCase());return}const a=p.a,cy=p.y+6,em=a.label==='Remote vs On-site: Executive'||a.label==='US vs non-US employer',c=em?'var(--hi)':'var(--data)';
+    el('text',{x:X0-12,y:cy+4,'text-anchor':'end',class:'lbl'},svg,a.label);el('line',{x1:sx(a.lo),x2:sx(a.hi),y1:cy,y2:cy,stroke:c,'stroke-width':2,'stroke-opacity':.5},svg);
+    const ci=el('circle',{cx:sx(a.pct),cy,r:5.5,fill:c,class:'hit'},svg);
+    el('text',{x:Math.min(Math.max(sx(a.hi),sx(a.pct)+5)+8,W-48),y:cy+4,style:`font-size:10.5px;font-weight:600;fill:${em?'var(--hi)':'var(--ink2)'};paint-order:stroke;stroke:var(--card);stroke-width:3px`},svg,(a.pct>0?'+':'')+a.pct.toFixed(1)+'%');
+    tipOn(ci,`<b>${a.label}</b><br>${(a.pct>0?'+':'')+a.pct.toFixed(1)}% (95% CI ${a.lo.toFixed(1)}% to ${a.hi.toFixed(1)}%)`)})}
+function dots(){const svg=$('dots');svg.innerHTML='';const idx=rows(['c']),g=group(idx,i=>DATA.c[i]);
+  const all=Object.keys(g).map(x=>({c:+x,n:g[x].length,m:q(sorted(g[x]),.5)}));
+  const hiN=all.filter(d=>d.n>=MIN).sort((a,b)=>b.m-a.m),loN=all.filter(d=>d.n<MIN).sort((a,b)=>b.n-a.n||b.m-a.m),L2=hiN.concat(loN);
+  const gap=loN.length&&hiN.length?30:0,W=780,H=L2.length*22+50+gap,X0=200,mx=Math.max(...L2.map(d=>d.m),1)*1.12,sx=v=>X0+v/mx*(W-X0-30);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const nMax=Math.max(...L2.map(d=>d.n),1),rad=n=>Math.max(2.5,14*Math.sqrt(n/nMax));
+  if(!L2.length){el('text',{x:X0,y:30,class:'mut'},svg,'No records under the current filters');return}
+  for(let t=0;t<=mx;t+=50000){el('line',{x1:sx(t),x2:sx(t),y1:6,y2:H-26,stroke:'var(--rule)'},svg);el('text',{x:sx(t),y:H-10,'text-anchor':'middle',class:'mut'},svg,'$'+t/1000+'k')}
+  const ref=medianOf(idx);if(ref>0){el('line',{x1:sx(ref),x2:sx(ref),y1:6,y2:H-26,stroke:'var(--ink2)','stroke-dasharray':'3 3'},svg);el('text',{x:sx(ref)+4,y:H-30,class:'mut',style:'font-size:10px'},svg,'all: '+kd(ref))}
+  L2.forEach((d,i)=>{const lw=d.n<MIN,y=20+i*22+(lw?gap:0);
+    if(lw&&i===hiN.length&&gap)el('text',{x:X0-10,y:y-20,'text-anchor':'end',class:'mut',style:'font-style:italic'},svg,`Low n (< ${MIN}): ${loN.length} countries`);
+    el('text',{x:X0-10,y:y+4,'text-anchor':'end',class:lw?'mut':'lbl'},svg,L.country[d.c]+` (n=${d.n.toLocaleString()})`);
+    const c=el('circle',{cx:sx(d.m),cy:y,r:lw?2.5:rad(d.n),fill:S.c===d.c?'var(--hi)':(lw?'#9aa1ab':'var(--data)'),'fill-opacity':lw?.5:.8,stroke:'#fff','stroke-width':.8,class:'hit'},svg);
+    tipOn(c,`<b>${L.country[d.c]}</b><br>Median ${usd(d.m)}<br>n = ${d.n.toLocaleString()}${lw?'<br><i>low n - treat with caution</i>':''}`,`${L.country[d.c]}: median ${usd(d.m)}, n ${d.n}`,()=>{S.c=S.c===d.c?-1:d.c;syncSel();draw()})})}
+let BASE=null;
 function kpis(){const idx=rows(),a=sorted(idx.map(i=>DATA.p[i])),n=a.length;
+  if(BASE===null||BASE.dup!==S.dup){const b=[];for(let i=0;i<N;i++)if(S.dup||!DATA.d[i])b.push(DATA.p[i]);BASE={dup:S.dup,m:q(sorted(b),.5),n:b.length}}
   const rem=n?idx.filter(i=>DATA.m[i]===2).length/n:0,us=n?idx.filter(i=>L.country[DATA.c[i]]==='United States').length/n:0;
-  $('kpis').innerHTML=[[n.toLocaleString(),'records in view'],[n>=MIN?usd(q(a,.5)):'n<30','median salary'],[n>=MIN?usd(q(a,.25))+' - '+usd(q(a,.75)):'-','middle 50% (IQR)'],[(rem*100).toFixed(0)+'% / '+(us*100).toFixed(0)+'%','fully remote / US employer']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('')}
+  const filtered=n!==BASE.n,dmv=n>=MIN&&filtered?` · <em>${pct((q(a,.5)/BASE.m-1)*100)}</em> vs all`:'';
+  $('kpis').innerHTML=[[n.toLocaleString(),`records in view${filtered?' · of '+BASE.n.toLocaleString():''}`],[n>=MIN?usd(q(a,.5)):'n<30','median salary'+dmv],[n>=MIN?usd(q(a,.25))+' - '+usd(q(a,.75)):'-','middle 50% (IQR)'],[(rem*100).toFixed(0)+'% / '+(us*100).toFixed(0)+'%','fully remote / US employer']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('')}
+function chips(){const c=[];for(const k of ['e','r','m','s','g','y','c'])if(S[k]>=0)c.push(`<span class="chip">${LAB[k][S[k]]}<button data-x="${k}" aria-label="Remove filter ${LAB[k][S[k]]}">×</button></span>`);
+  if(S.dup)c.push(`<span class="chip">incl. duplicates<button data-x="dup" aria-label="Exclude duplicates">×</button></span>`);
+  $('chips').innerHTML=c.length?'<span>Filters:</span>'+c.join(''):'<span>No filters &ndash; showing every non-duplicate record. Click any cell, box or dot to filter.</span>'}
+$('chips').onclick=e=>{const x=e.target.dataset.x;if(!x)return;if(x==='dup'){S.dup=false;$('dup').checked=false}else S[x]=-1;syncSel();draw()};
 function split(){const on=$('split-t').checked;$('splitcard').style.display=on?'':'none';if(!on)return;
   const svg=$('split');svg.innerHTML='';const idx=rows(['r','y','e']),g=group(idx,i=>DATA.r[i]+'|'+DATA.y[i]+'|'+DATA.e[i]),R=L.role,Y=L.years;
-  const W=Math.max(520,Y.length*95+190),H=R.length*50+50;svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const X0=170,W=Math.max(520,Y.length*95+X0),H=R.length*50+50;svg.setAttribute('width',W);svg.setAttribute('height',H);
   let lo=1e9,hi=0;const med={};for(const x in g){if(g[x].length>=MIN){med[x]=q(sorted(g[x]),.5);lo=Math.min(lo,med[x]);hi=Math.max(hi,med[x])}}
-  Y.forEach((c,j)=>el('text',{x:180+j*95+47,y:16,'text-anchor':'middle'},svg,c));
-  R.forEach((r,i)=>{el('text',{x:172,y:50+i*50+4,'text-anchor':'end'},svg,r);Y.forEach((c,j)=>L.exp.forEach((ex,e)=>{const key=i+'|'+j+'|'+e,n=(g[key]||[]).length,x=180+j*95+(e%2)*46,y=26+i*50+(e>>1)*23;
-    const rc=el('rect',{x,y,width:44,height:21,rx:2,class:'hit sub','data-r':i,fill:med[key]?color(med[key],lo,hi):'rgba(128,128,128,.15)',style:'opacity:0'},svg);requestAnimationFrame(()=>requestAnimationFrame(()=>rc.style.opacity=1));
-    if(med[key])el('text',{x:x+22,y:y+14,'text-anchor':'middle',style:`font-size:9px;fill:${(med[key]-lo)/(hi-lo||1)>.5?'#fff':'#1f2430'}`},svg,k(med[key]));
-    tipOn(rc,`<b>${r} / ${c} / ${ex}</b><br>${med[key]?'Median '+usd(med[key]):'Too few records'}<br>n = ${n.toLocaleString()}`);rc.onclick=()=>{S.r=i;S.y=j;S.e=e;syncSel();draw()}}))});
+  Y.forEach((c,j)=>el('text',{x:X0+j*95+47,y:16,'text-anchor':'middle',class:'mut'},svg,c));
+  R.forEach((r,i)=>{el('text',{x:X0-10,y:50+i*50+4,'text-anchor':'end',class:'lbl'},svg,r);Y.forEach((c,j)=>L.exp.forEach((ex,e)=>{const key=i+'|'+j+'|'+e,n=(g[key]||[]).length,x=X0+j*95+(e%2)*46,y=26+i*50+(e>>1)*23;
+    const rc=el('rect',{x,y,width:44,height:21,rx:2,class:'hit sub-cell','data-r':i,fill:med[key]?color(med[key],lo,hi):'#f1efe8',style:'opacity:0'},svg);requestAnimationFrame(()=>requestAnimationFrame(()=>rc.style.opacity=1));
+    if(med[key])el('text',{x:x+22,y:y+14,'text-anchor':'middle',style:`font-size:9.5px;fill:${onDark(med[key],lo,hi)?'#fff':'#14171f'}`},svg,k(med[key]));
+    tipOn(rc,`<b>${r} / ${c} / ${ex}</b><br>${med[key]?'Median '+usd(med[key]):'Too few records'}<br>n = ${n.toLocaleString()}`,`${r}, ${c}, ${ex}`,()=>{S.r=i;S.y=j;S.e=e;syncSel();draw()})}))});
   $('mix').textContent='Experience mix (Senior share of records, current filters): '+Y.map((y,j)=>{const t=idx.filter(i=>DATA.y[i]===j);return t.length?`${y}: ${(t.filter(i=>DATA.e[i]===2).length/t.length*100).toFixed(0)}%`:null}).filter(Boolean).join(' | ')}
+function seniorStrip(){const idx=rows(['y']);$('seniorstrip').innerHTML='<b style="margin-right:4px">Senior share of records:</b>'+L.years.map((y,j)=>{const t=idx.filter(i=>DATA.y[i]===j);return t.length?`<span>${y} ${(t.filter(i=>DATA.e[i]===2).length/t.length*100).toFixed(0)}%</span>`:''}).join('')}
+function medsBy(key,skip){const g=group(rows(skip),i=>DATA[key][i]);return Object.keys(g).filter(x=>g[x].length>=MIN).map(x=>({i:+x,m:q(sorted(g[x]),.5),n:g[x].length}))}
+function titles(){
+  const r=medsBy('r',['r']).sort((a,b)=>b.m-a.m),e=medsBy('e',['e']).sort((a,b)=>a.i-b.i);
+  $('h0').textContent=r.length>1?`${L.role[r[0].i]} pays the most at ${kd(r[0].m)}; ${L.role[r[r.length-1].i]} the least at ${kd(r[r.length-1].m)}`:r.length?`${L.role[r[0].i]}: median ${kd(r[0].m)}`:'Too few records under these filters';
+  $('s0').textContent=e.length>1?`Pay rises with experience: ${e.map(x=>`${L.exp[x.i]} ${kd(x.m)}`).join(' → ')}. Adjusted for role and market, each step adds about the same (~23%).`:'Widen the filters to compare experience levels.';
+  const c=medsBy('c',['c']).sort((a,b)=>b.m-a.m);
+  $('h1').textContent=c.length>1?`${L.country[c[0].i]} leads at ${kd(c[0].m)}; ${L.country[c[1].i]} follows at ${kd(c[1].m)}`:c.length?`${L.country[c[0].i]}: median ${kd(c[0].m)}`:'Too few records under these filters';
+  const us=ADJ['US vs non-US employer'];$('s1').textContent=`Raw medians mix pay level with role and seniority mix. Holding those fixed, US employers pay ${dm(us.pct)} than non-US employers (95% CI ${pct(us.lo)} to ${pct(us.hi)}).`;
+  const y=medsBy('y',['y']).sort((a,b)=>a.i-b.i);
+  $('h2').textContent=y.length>1?`Raw median ${L.years[y[0].i]} ${kd(y[0].m)} → ${L.years[y[y.length-1].i]} ${kd(y[y.length-1].m)}, but the sample changed`:'Too few records to compare years';
+  const a24=ADJ['2024 vs 2023'],a25=ADJ['2025 vs 2023'];$('s2').textContent=`Compare within a role family. Adjusted for role, level and other factors, pay is ${pct(a24.pct)} in 2024 and ${pct(a25.pct)} in 2025 versus 2023: nearly flat.`;
+  const m=medsBy('m',['m']),on=m.find(x=>x.i===0),re=m.find(x=>x.i===2);
+  $('h3').textContent=on&&re?(Math.abs(re.m/on.m-1)<.005?`Remote and on-site have the same raw median here: ${kd(on.m)}`:`Remote ${re.m>on.m?'earns more':'earns less'} than on-site here: ${kd(re.m)} vs ${kd(on.m)} raw`):'Too few records to compare remote and on-site';
+  const ra=ADJ['Remote vs On-site'],rx=ADJ['Remote vs On-site: Executive'];$('s3').textContent=`Adjusted for role, level and location, remote pays ${dm(ra.pct)} overall, but ${dm(rx.pct)} for executives. Small companies pay ${dm(ADJ['Small vs Medium company (n = 211)'].pct)} than Medium ones.`}
 const PIN=[null,null];
 const desc=()=>{const p=[];FILT.forEach(([kk,t,l])=>{if(S[kk]>=0)p.push(L[l][S[kk]])});if(S.c>=0)p.push(L.country[S.c]);if(S.dup)p.push('incl. duplicates');return p.join(' / ')||'All records'};
 function pin(i){const a=sorted(rows().map(x=>DATA.p[x])),n=a.length,r=Math.sqrt(n)*1.96;
   PIN[i]={d:desc(),n,m:n?q(a,.5):null,q1:n?q(a,.25):null,q3:n?q(a,.75):null,ci:n>=MIN?[a[Math.max(Math.floor((n-r)/2)-1,0)],a[Math.min(Math.ceil(1+(n+r)/2)-1,n-1)]]:null};drawPins()}
-function drawPins(){const[A,B]=PIN;$('pins').innerHTML=[0,1].map(i=>{const p=PIN[i],nm='AB'[i];return p?`<div class="pin"><b>Pin ${nm}: ${p.ci?usd(p.m):'n&lt;30'}</b>${p.d}<br>n = ${p.n.toLocaleString()}${p.ci?` | 95% CI ${usd(p.ci[0])} - ${usd(p.ci[1])} | IQR ${usd(p.q1)} - ${usd(p.q3)}`:''} <button data-u="${i}">remove</button></div>`:`<div class="pin" style="opacity:.75">Pin ${nm}: <button data-p="${i}">pin current view as ${nm}</button></div>`}).join('')+(A&&B&&A.ci&&B.ci?`<div class="pin" style="border-style:solid"><b>B vs A: ${((B.m/A.m-1)*100).toFixed(1)}%</b>difference in medians (descriptive, not adjusted for role mix, country, etc.)</div>`:'')}
+function drawPins(){const[A,B]=PIN;$('pins').innerHTML=[0,1].map(i=>{const p=PIN[i],nm='AB'[i];return p?`<div class="pin filled"><b>Pin ${nm}: ${p.ci?usd(p.m):'n&lt;30'}</b>${p.d}<br>n = ${p.n.toLocaleString()}${p.ci?` | 95% CI ${usd(p.ci[0])} - ${usd(p.ci[1])} | IQR ${usd(p.q1)} - ${usd(p.q3)}`:''} <button data-u="${i}">remove</button></div>`:`<div class="pin">Pin ${nm}: <button data-p="${i}">pin current view as ${nm}</button></div>`}).join('')+(A&&B&&A.ci&&B.ci?`<div class="pin diff"><b>B vs A: ${((B.m/A.m-1)*100).toFixed(1)}%</b>difference in medians (descriptive, not adjusted for role mix, country, etc.)</div>`:'')}
 $('pins').onclick=e=>{const b=e.target;if(b.dataset.p!=null)pin(+b.dataset.p);if(b.dataset.u!=null){PIN[+b.dataset.u]=null;drawPins()}};
 $('all-t').onchange=e=>{document.body.classList.toggle('all',e.target.checked);draw()};$('split-t').onchange=draw;
-document.addEventListener('mouseover',e=>{const r=e.target.getAttribute&&e.target.getAttribute('data-r');document.querySelectorAll('svg [data-r]').forEach(n=>n.classList.toggle('dim',r!=null&&n.getAttribute('data-r')!==r))});
-function draw(){kpis();
+document.addEventListener('mouseover',e=>{const r=e.target.getAttribute&&e.target.getAttribute('data-r');document.querySelectorAll('.card svg [data-r]').forEach(n=>n.classList.toggle('dim',r!=null&&r!==''&&n.getAttribute('data-r')!==r))});
+function draw(){kpis();chips();titles();
   heat('heat','r','e',L.role,L.exp,['r','e'],(i,j)=>{S.r=S.r===i&&S.e===j?-1:i;S.e=S.r<0?-1:j});
   box();dots();
-  heat('yheat','r','y',L.role,L.years,['r','y'],(i,j)=>{S.r=S.r===i&&S.y===j?-1:i;S.y=S.r<0?-1:j});split()}
+  heat('rheat','m','e',L.remote,L.exp,['m','e'],(i,j)=>{S.m=S.m===i&&S.e===j?-1:i;S.e=S.m<0?-1:j});
+  boxBy('sbox','s',L.size,'s','s',false);adj();
+  heat('yheat','r','y',L.role,L.years,['r','y'],(i,j)=>{S.r=S.r===i&&S.y===j?-1:i;S.y=S.r<0?-1:j});seniorStrip();split()}
 drawPins();draw();
 </script></body></html>
